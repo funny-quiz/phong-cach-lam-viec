@@ -80,7 +80,14 @@
   .facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
   .facts span{background:#eef5f2;border-radius:20px;padding:6px 13px;font-size:.85rem;color:var(--brand);font-weight:600}
   .consent{display:block;margin:7px 0}
-  .tiny{font-size:.8rem;color:var(--muted);margin:2px 0 10px}
+  .tiny{font-size:.8rem;color:var(--muted);margin:2px auto 0;max-width:460px}
+  .btn.big{font-size:1.05rem;padding:14px 34px}
+  .terms{max-width:460px;margin:14px auto 0;text-align:left}
+  .terms summary{cursor:pointer;color:var(--brand);font-size:.85rem;text-align:center;list-style:none}
+  .terms summary::-webkit-details-marker{display:none}
+  .terms summary::before{content:"▸ "}
+  .terms[open] summary::before{content:"▾ "}
+  .terms ul{font-size:.84rem;color:var(--muted);padding-left:18px;margin:8px 0 0;line-height:1.65}
 </style>
 </head>
 <body>
@@ -90,20 +97,23 @@
   <div class="hero">
     <div class="hero-emoji">🐾</div>
     <h1>Phong cách đi làm của bạn là gì?</h1>
-    <p class="sub">Trả lời vài câu thật nhẹ nhàng, khám phá xem ở công sở bạn giống "kiểu" nào trong 12 nhân vật đáng yêu bên dưới 👇</p>
+    <p class="sub">Trả lời vài câu thật nhẹ nhàng, khám phá xem ở công sở bạn giống "kiểu" nào trong 12 nhân vật đáng yêu này 👇</p>
     <div class="teaser">
       <img src="img/lion.png" alt=""><img src="img/cat.png" alt=""><img src="img/fox.png" alt=""><img src="img/dolphin.png" alt=""><img src="img/owl.png" alt=""><img src="img/bear.png" alt="">
     </div>
-  </div>
-  <div class="card">
-    <div class="facts"><span>⏱️ 8–10 phút</span><span>🔒 Hoàn toàn ẩn danh</span><span>🎯 Không có đúng/sai</span></div>
-    <p>Đây là khảo sát phục vụ một <b>đề án tốt nghiệp tại Trường Đại học Ngoại thương</b>, tìm hiểu về <b>trải nghiệm và môi trường làm việc</b>. Dành cho người <b>từ 18 tuổi trở lên và đang đi làm</b>.</p>
-    <p>Tham gia hoàn toàn <b>tự nguyện</b> — bạn có thể dừng bất cứ lúc nào bằng cách đóng trang. Khảo sát <b>ẩn danh</b>, không thu tên, email hay tên công ty; dữ liệu chỉ dùng cho nghiên cứu (phân tích tổng hợp). Kết quả con vật chỉ mang tính tham khảo vui, <b>không phải đánh giá tâm lý chuyên môn</b>.</p>
-    <p class="tiny">Có thắc mắc? Liên hệ: <b>2582220076@ftu.edu.vn</b></p>
-    <label class="consent"><input type="radio" name="consent" value="yes"> Tôi xác nhận mình <b>từ 18 tuổi, đang đi làm</b>, đã đọc phần giới thiệu và <b>đồng ý tham gia</b>.</label>
-    <label class="consent"><input type="radio" name="consent" value="no"> Tôi không đồng ý.</label>
-    <div class="err hidden" id="consentErr">Cần đồng ý để bắt đầu.</div>
-    <p style="margin-top:16px"><button class="btn" onclick="startSurvey()">Bắt đầu nào →</button></p>
+    <div class="facts"><span>⏱️ 8 đến 10 phút</span><span>🔒 Ẩn danh</span><span>🎯 Chỉ để vui</span></div>
+    <p style="margin:14px 0 6px"><button class="btn big" onclick="startSurvey()">Bắt đầu nào →</button></p>
+    <p class="tiny">Khảo sát ẩn danh, phục vụ nghiên cứu. Bằng việc bắt đầu, bạn xác nhận mình từ 18 tuổi, đang đi làm và đồng ý tham gia.</p>
+    <details class="terms">
+      <summary>Chi tiết và quyền của bạn</summary>
+      <ul>
+        <li><b>Mục đích:</b> khảo sát phục vụ một đề án tốt nghiệp tại Trường Đại học Ngoại thương, tìm hiểu về trải nghiệm và môi trường làm việc.</li>
+        <li><b>Tự nguyện:</b> bạn có thể dừng bất cứ lúc nào bằng cách đóng trang.</li>
+        <li><b>Ẩn danh:</b> không thu tên, email hay tên công ty; dữ liệu chỉ dùng để phân tích tổng hợp.</li>
+        <li><b>Kết quả:</b> con vật chỉ mang tính tham khảo vui, không phải đánh giá tâm lý chuyên môn.</li>
+        <li><b>Liên hệ:</b> 2582220076@ftu.edu.vn</li>
+      </ul>
+    </details>
   </div>
 </section>
 
@@ -188,8 +198,6 @@ const NPAGE=PAGES.length;
 let page=0; let startTime=0; const ans={}; const demo={};
 
 function startSurvey(){
-  const c=document.querySelector('input[name=consent]:checked');
-  if(!c||c.value!=='yes'){document.getElementById('consentErr').classList.remove('hidden');return;}
   document.getElementById('intro').classList.add('hidden');
   document.getElementById('survey').classList.remove('hidden');
   startTime=Date.now(); page=0; renderPage();
