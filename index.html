@@ -32,8 +32,9 @@
   .bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
   .bar>i{display:block;height:100%;background:var(--brand2);width:0;transition:.3s}
   .quote{background:#eef5f2;border-radius:10px;padding:10px 14px;margin:12px 0;font-style:italic;color:var(--brand);font-size:.92rem;text-align:center}
-  .legend{background:#fffaf0;border:1px solid #f0e2c4;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.82rem;display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center}
-  .legend b{color:var(--brand)}.legend .lv{display:inline-block;background:#fff;border:1px solid #f0e2c4;border-radius:12px;padding:2px 9px;margin:3px 5px 3px 0;white-space:nowrap}
+  .quote .qpic{width:112px;height:112px;object-fit:contain;display:block;margin:2px auto 6px}
+  .legend{background:#fffaf0;border:1px solid #f0e2c4;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.82rem;display:flex;flex-wrap:wrap;gap:6px 7px;align-items:center;justify-content:center}
+  .legend b{color:var(--brand)}.legend .lv{display:inline-block;background:#fff;border:1px solid #f0e2c4;border-radius:12px;padding:3px 10px;margin:0;white-space:nowrap}
   .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
   .hidden{display:none}
   .err{color:#c0392b;font-size:.85rem;margin:6px 0}
@@ -45,11 +46,12 @@
   .roster summary::-webkit-details-marker{display:none}
   .roster summary::before{content:"▸ "}
   .roster[open] summary::before{content:"▾ "}
-  .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;padding:6px 0 14px}
-  .rcard{text-align:center;cursor:pointer;border-radius:12px;padding:8px 4px;transition:.12s;border:1px solid transparent}
-  .rcard:hover{background:#eef5f2;border-color:var(--line);transform:translateY(-2px)}
-  .rpic{width:72px;height:72px;object-fit:contain}
-  .rname{font-size:.78rem;font-weight:600;margin-top:4px}
+  .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:6px 0 14px}
+  @media(max-width:480px){.rgrid{grid-template-columns:repeat(3,1fr);gap:10px}}
+  .rcard{text-align:center;cursor:pointer;border-radius:14px;padding:12px 6px;transition:.12s;border:1px solid var(--line);background:#fff}
+  .rcard:hover{background:#eef5f2;border-color:var(--brand);transform:translateY(-2px)}
+  .rpic{width:100%;max-width:112px;height:auto;aspect-ratio:1/1;object-fit:contain}
+  .rname{font-size:.82rem;font-weight:600;margin-top:6px}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
   .modal.show{display:flex}
   .modalbox{background:var(--card);border-radius:18px;max-width:420px;width:100%;max-height:86vh;overflow:auto;padding:22px 20px;position:relative}
@@ -150,7 +152,7 @@ const A={
  TS_QQ:["Không bao giờ","Hiếm khi","Thỉnh thoảng","Thường xuyên","Luôn luôn"]
 };
 const TABS=["Bản thân","Cách làm việc","Dự định","Cảm nhận","Công việc","Quản lý","Thông tin"];
-const QUOTES=["Fun fact: cả đời mình dành khoảng 90.000 giờ cho công việc đấy, dùng sao cho đáng nhỉ?", "Fun fact: rất nhiều kỹ năng \"sống còn\" ở công sở lại chẳng có trong giáo trình nào.", "Fun fact: qua được năm đầu tiên ở một nơi thường là phần khó nhằn nhất.", "Fun fact: nhiều công việc hot bây giờ, 20 năm trước còn chưa ai nghe tên.", "Fun fact: một món bạn dùng mỗi ngày thường là công của cả chục phòng ban khác nhau.", "Fun fact: phần lớn người đi làm là ở công ty vừa và nhỏ, chứ không phải tập đoàn khổng lồ."];
+const QUOTES=["Cả đời mình dành khoảng 90.000 giờ cho công việc đấy, dùng sao cho đáng nhỉ?", "Rất nhiều kỹ năng \"sống còn\" ở công sở lại chẳng có trong giáo trình nào.", "Qua được năm đầu tiên ở một nơi thường là phần khó nhằn nhất.", "Nhiều công việc hot bây giờ, 20 năm trước còn chưa ai nghe tên.", "Một món bạn dùng mỗi ngày thường là công của cả chục phòng ban khác nhau.", "Phần lớn người đi làm là ở công ty vừa và nhỏ, chứ không phải tập đoàn khổng lồ."];
 const BLOCKS=[
  {key:'IP',dim:'res',title:'Bạn có phải là một đồng nghiệp xịn sò?',lead:'Cho biết mức độ đồng ý của bạn với mỗi câu dưới đây.',anchor:'AGREE5',rule:'direct',items:[
   'Tôi có thể đưa ra cho mọi người ở nơi làm việc những gợi ý chuyên môn tốt.','Tôi có thể chia sẻ với mọi người ở nơi làm việc vốn kinh nghiệm và kiến thức dày dặn của mình.','Tôi có thể cung cấp cho mọi người ở nơi làm việc những kiến thức chuyên môn họ cần.','Tôi có thể đưa ra cho mọi người ở nơi làm việc những lời khuyên đáng tin cậy về công việc.','Tôi có thể khiến mọi người ở nơi làm việc cảm thấy họ được coi trọng.','Tôi có thể khiến mọi người ở nơi làm việc cảm thấy họ được tôi công nhận, tán thành.','Tôi có thể khiến mọi người ở nơi làm việc cảm thấy bản thân họ được chấp nhận.','Tôi có thể khiến mọi người ở nơi làm việc cảm thấy mình quan trọng.']},
@@ -167,7 +169,7 @@ const BLOCKS=[
  {key:'TI',dim:'ti',title:'Bạn đang nghĩ thế nào về công việc hiện tại?',lead:'Cho biết mức độ đồng ý của bạn với mỗi câu.',anchor:'AGREE5',rule:'direct',items:[
   'Tôi đang tích cực tìm kiếm công việc khác.','Tôi cảm thấy mình có thể sẽ nghỉ công việc hiện tại.','Nếu được hoàn toàn tự do lựa chọn, tôi sẽ nghỉ công việc này.']},
  {key:'OBSE',dim:'self',title:'Cảm nhận của bạn khi làm việc.',lead:'Cho biết mức độ đồng ý của bạn với mỗi câu.',anchor:'AGREE5',rule:'direct',items:[
-  'Tôi có chỗ đứng ở nơi này.','Tôi được coi trọng ở nơi này.','Tôi là người đóng vai trò quan trọng ở nơi này.','Tôi được tin cậy ở nơi này.','Mọi người đặt niềm tin vào tôi ở nơi này.',{t:'Một câu nhỏ xíu để chắc là bạn vẫn đang đọc kỹ nha (cảm ơn bạn nhiều 🐾). Câu này bạn chọn giúp số 5 nhé!',a:'AGREE5',r:'direct',attn:true},'Tôi có thể tạo ra sự thay đổi ở nơi này.','Tôi là người có giá trị ở nơi này.','Tôi là người có ích ở nơi này.','Tôi làm việc hiệu quả ở nơi này.','Tôi có tinh thần hợp tác ở nơi này.']},
+  'Tôi có chỗ đứng ở nơi này.','Tôi được coi trọng ở nơi này.','Tôi là người đóng vai trò quan trọng ở nơi này.','Tôi được tin cậy ở nơi này.','Mọi người đặt niềm tin vào tôi ở nơi này.',{t:'Một câu nhỏ xíu để chắc là bạn vẫn còn tỉnh táo nha (cảm ơn bạn nhiều 🐾). Câu này bạn chọn giúp số 5 nhé!',a:'AGREE5',r:'direct',attn:true},'Tôi có thể tạo ra sự thay đổi ở nơi này.','Tôi là người có giá trị ở nơi này.','Tôi là người có ích ở nơi này.','Tôi làm việc hiệu quả ở nơi này.','Tôi có tinh thần hợp tác ở nơi này.']},
  {key:'JB',dim:'energy',title:'Năng lượng khi làm việc của bạn',lead:'Chọn mức phù hợp với bạn.',items:[
   {t:'Công việc có khiến bạn cảm thấy rất mệt mỏi về tinh thần không?',a:'MUCDO',r:'direct'},
   {t:'Bạn có cảm thấy kiệt sức vì công việc của mình không?',a:'MUCDO',r:'direct'},
@@ -186,6 +188,8 @@ const MAP={true:{true:{self:'lion',res:'bee',trust:'dolphin'},false:{self:'cat',
 const IMG={lion:1,bee:1,dolphin:1,cat:1,fox:1,owl:1,elephant:1,camel:1,dog:1,turtle:1,squirrel:1,bear:1};
 function avatar(k){return IMG[k]?'<img class="pic" src="img/'+k+'.png" alt="'+P[k].n+'">':'<div class="emoji">'+P[k].e+'</div>';}
 const ROSTER=['lion','bee','dolphin','cat','fox','owl','elephant','camel','dog','turtle','squirrel','bear'];
+function shuffleAnimals(){ var a=ROSTER.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+var quoteAnimals=shuffleAnimals();
 function thumb(k){return IMG[k]?'<img class="rpic" src="img/'+k+'.png" alt="">':'<span class="emoji">'+P[k].e+'</span>';}
 function personaFull(k){var p=P[k];var h='<div style="text-align:center">'+avatar(k)+'<h2 style="margin:6px 0 2px;color:var(--brand)">'+p.e+' '+p.n+'</h2></div>';
  h+='<div class="sec"><h4>Chân dung</h4><p>'+p.cd+'</p></div>';
@@ -226,9 +230,8 @@ function renderPage(){
     host.insertAdjacentHTML('beforeend','<div class="blockttl">'+b.title+'</div><div class="lead">'+b.lead+'</div>');
     var ancs=b.items.map(function(it){return typeof it==='string'?b.anchor:it.a;});
     var uniform=ancs.every(function(a){return a===ancs[0];});
-    if(uniform){leg.innerHTML='<b>Thang trả lời:</b> '+A[ancs[0]].map((l,i)=>'<span class="lv">'+(i+1)+' = '+l+'</span>').join('');}
-    else{leg.innerHTML='<b>Lưu ý:</b> thang trả lời khác nhau giữa các câu, xem nhãn hai đầu ngay dưới mỗi câu.';}
-    leg.style.display='';
+    if(uniform){leg.innerHTML='<b>Thang trả lời:</b> '+A[ancs[0]].map((l,i)=>'<span class="lv">'+(i+1)+' = '+l+'</span>').join(''); leg.style.display='';}
+    else{leg.style.display='none';}
     b.items.forEach(function(it,k){
       var qi=qIndexOf(bi,k), q=FLAT[qi], anc=A[q.anchor];
       var opts='';for(var oi=0;oi<anc.length;oi++)opts+='<button class="num'+(ans[qi]===oi?' sel':'')+'" onclick="sel('+qi+','+oi+',this)">'+(oi+1)+'</button>';
@@ -236,7 +239,7 @@ function renderPage(){
     });
     document.getElementById('nextBtn').textContent='Tiếp';
   } else {
-    quoteEl.textContent='“'+QUOTES[pg.q]+'”'; quoteEl.style.display='';
+    quoteEl.innerHTML='<img class="qpic" src="img/'+quoteAnimals[pg.q]+'.png" alt="">“'+QUOTES[pg.q]+'”'; quoteEl.style.display='';
     leg.style.display='none';
     pg.ds.forEach(function(di){
       var d=DEMO[di], inner;
@@ -337,13 +340,12 @@ function drawShareCard(ti){
   roundRect(x,36,52,W-72,H-104,34); x.fillStyle='rgba(255,255,255,.86)'; x.fill();
   x.textAlign='center'; x.fillStyle=th.t;
   x.font='bold 30px system-ui,sans-serif'; x.fillText('Phong cách đi làm của tôi', W/2, 120);
-  if(shareImg && shareImg.complete && shareImg.naturalWidth){ x.drawImage(shareImg, W/2-150, 144, 300, 300); }
+  if(shareImg && shareImg.complete && shareImg.naturalWidth){ var iw=shareImg.naturalWidth, ih=shareImg.naturalHeight, bx=300, sc=Math.min(bx/iw, bx/ih), dw=iw*sc, dh=ih*sc; x.drawImage(shareImg, W/2-dw/2, 144+(bx-dh)/2, dw, dh); }
   x.font='bold 44px system-ui,sans-serif'; x.fillText(shareName, W/2, 492);
   var dm=(shareDm||[]).slice(0,3), py2=528;
   x.font='500 18px system-ui,sans-serif';
   var pw=0; for(var i=0;i<dm.length;i++){ var tw=x.measureText(dm[i]).width; if(tw>pw)pw=tw; } pw+=34;
   for(var i=0;i<dm.length;i++){ var tx=dm[i].charAt(0).toUpperCase()+dm[i].slice(1); roundRect(x, W/2-pw/2, py2, pw, 34, 17); x.fillStyle='rgba(255,255,255,.95)'; x.strokeStyle=th.t; x.lineWidth=1; x.fill(); x.stroke(); x.fillStyle=th.t; x.fillText(tx, W/2, py2+23); py2+=44; }
-  x.font='20px system-ui,sans-serif'; x.globalAlpha=.72; x.fillText('theo khảo sát Phong cách đi làm', W/2, 724); x.globalAlpha=1;
 }
 function setupShare(key,name){
   shareName=name; curTheme=0;
