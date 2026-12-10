@@ -69,23 +69,42 @@
   #devnav button:hover{background:#eef5f2}
   canvas{display:block;margin:6px auto}
   input[type=number]{padding:10px;border-radius:8px;border:1px solid var(--line);width:140px;font-size:1rem}
+  .hero{text-align:center;padding:12px 0 2px}
+  .hero-emoji{font-size:3rem;line-height:1}
+  .hero h1{font-size:1.75rem;margin:.15em 0}
+  .teaser{display:flex;gap:2px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .teaser img{width:66px;height:66px;object-fit:contain;animation:bob 3s ease-in-out infinite}
+  .teaser img:nth-child(2){animation-delay:.25s}.teaser img:nth-child(3){animation-delay:.5s}
+  .teaser img:nth-child(4){animation-delay:.75s}.teaser img:nth-child(5){animation-delay:1s}.teaser img:nth-child(6){animation-delay:1.25s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+  .facts span{background:#eef5f2;border-radius:20px;padding:6px 13px;font-size:.85rem;color:var(--brand);font-weight:600}
+  .consent{display:block;margin:7px 0}
+  .tiny{font-size:.8rem;color:var(--muted);margin:2px 0 10px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <section id="intro">
-  <h1>Phong cách đi làm của bạn là gì? 🐾</h1>
-  <p class="sub">Một khảo sát ngắn về trạng thái đi làm của bạn. Trả lời xong, bạn nhận được một hình ảnh đại diện cho phong cách đi làm của mình, theo câu trả lời hôm nay, <b>không phải đánh giá tâm lý chuyên môn</b>.</p>
-  <div class="card">
-    <p>⏱️ Khoảng 8 đến 10 phút. 🔒 <b>Hoàn toàn ẩn danh</b>, không thu tên, email hay tên công ty. Dữ liệu chỉ dùng cho mục đích nghiên cứu.</p>
-    <p>Không có đáp án đúng hay sai, hãy trả lời theo cảm nhận thật của bạn.</p>
-    <label><input type="radio" name="consent" value="yes"> Tôi đã đọc phần giới thiệu và <b>đồng ý tham gia</b>.</label><br>
-    <label><input type="radio" name="consent" value="no"> Tôi không đồng ý.</label>
-    <div class="err hidden" id="consentErr">Cần đồng ý để bắt đầu.</div>
-    <p style="margin-top:16px"><button class="btn" onclick="startSurvey()">Bắt đầu</button></p>
+  <div class="hero">
+    <div class="hero-emoji">🐾</div>
+    <h1>Phong cách đi làm của bạn là gì?</h1>
+    <p class="sub">Trả lời vài câu thật nhẹ nhàng, khám phá xem ở công sở bạn giống "kiểu" nào trong 12 nhân vật đáng yêu bên dưới 👇</p>
+    <div class="teaser">
+      <img src="img/lion.png" alt=""><img src="img/cat.png" alt=""><img src="img/fox.png" alt=""><img src="img/dolphin.png" alt=""><img src="img/owl.png" alt=""><img src="img/bear.png" alt="">
+    </div>
   </div>
-  <p class="foot">⚠️ Đây là <b>prototype thử</b> (local): chưa lưu dữ liệu.</p>
+  <div class="card">
+    <div class="facts"><span>⏱️ 8–10 phút</span><span>🔒 Hoàn toàn ẩn danh</span><span>🎯 Không có đúng/sai</span></div>
+    <p>Đây là khảo sát phục vụ một <b>đề án tốt nghiệp tại Trường Đại học Ngoại thương</b>, tìm hiểu về <b>trải nghiệm và môi trường làm việc</b>. Dành cho người <b>từ 18 tuổi trở lên và đang đi làm</b>.</p>
+    <p>Tham gia hoàn toàn <b>tự nguyện</b> — bạn có thể dừng bất cứ lúc nào bằng cách đóng trang. Khảo sát <b>ẩn danh</b>, không thu tên, email hay tên công ty; dữ liệu chỉ dùng cho nghiên cứu (phân tích tổng hợp). Kết quả con vật chỉ mang tính tham khảo vui, <b>không phải đánh giá tâm lý chuyên môn</b>.</p>
+    <p class="tiny">Có thắc mắc? Liên hệ: <b>2582220076@ftu.edu.vn</b></p>
+    <label class="consent"><input type="radio" name="consent" value="yes"> Tôi xác nhận mình <b>từ 18 tuổi, đang đi làm</b>, đã đọc phần giới thiệu và <b>đồng ý tham gia</b>.</label>
+    <label class="consent"><input type="radio" name="consent" value="no"> Tôi không đồng ý.</label>
+    <div class="err hidden" id="consentErr">Cần đồng ý để bắt đầu.</div>
+    <p style="margin-top:16px"><button class="btn" onclick="startSurvey()">Bắt đầu nào →</button></p>
+  </div>
 </section>
 
 <section id="survey" class="hidden">
@@ -105,8 +124,8 @@
 
 <script>
 const CONFIG={endpoint:'https://script.google.com/macros/s/AKfycbwOU2gFiJElXZDKeJ5HKesmzUNSojnNRMuB4FtnaWrCqL4IlFHzpAWQyz5pWbc2WaWe/exec', sitekey:'0x4AAAAAAGouHRWVlFudHZEb'};
-var tsWidgetId=null, tsToken='';
-function tsOnload(){ if(CONFIG.sitekey){ tsWidgetId=turnstile.render('#ts-widget',{sitekey:CONFIG.sitekey,size:'invisible',callback:function(t){tsToken=t;doFinish();},'error-callback':function(){doFinish();},'timeout-callback':function(){doFinish();}}); } }
+var tsWidgetId=null, tsToken='', submitting=false;
+function tsOnload(){ if(CONFIG.sitekey){ try{ tsWidgetId=turnstile.render('#ts-widget',{sitekey:CONFIG.sitekey,size:'invisible',execution:'execute',callback:function(t){if(!submitting)return;submitting=false;tsToken=t;doFinish();},'error-callback':function(){if(!submitting)return;submitting=false;doFinish();},'timeout-callback':function(){if(!submitting)return;submitting=false;doFinish();}}); }catch(_e){} } }
 const A={
  AGREE5:["Hoàn toàn không đồng ý","Không đồng ý","Trung lập","Đồng ý","Hoàn toàn đồng ý"],
  AGREE7:["Hoàn toàn không đồng ý","Rất không đồng ý","Hơi không đồng ý","Trung lập","Hơi đồng ý","Rất đồng ý","Hoàn toàn đồng ý"],
@@ -232,7 +251,7 @@ function pos(q,oi){const len=A[q.anchor].length;return q.rule==='direct'?(oi+1):
 function finish(){
   let bad=-1;for(let i=0;i<NPAGE;i++){if(!pageDone(i)){bad=i;break;}}
   if(bad>=0){page=bad;renderPage();markMiss();document.getElementById('pageErr').classList.remove('hidden');const m=document.querySelector('.card.miss');if(m)m.scrollIntoView({behavior:'smooth',block:'center'});return;}
-  if(CONFIG.sitekey && window.turnstile && tsWidgetId!==null){ tsToken=''; try{turnstile.reset(tsWidgetId);}catch(_e){} turnstile.execute(tsWidgetId); }
+  if(CONFIG.sitekey && window.turnstile && tsWidgetId!==null){ tsToken=''; submitting=true; try{turnstile.reset(tsWidgetId);}catch(_e){} turnstile.execute(tsWidgetId); }
   else { doFinish(); }
 }
 function doFinish(){
