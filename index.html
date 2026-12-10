@@ -99,10 +99,14 @@
 
 <section id="result" class="hidden"></section>
 </div>
+<input id="hp" name="hp" style="position:absolute;left:-9999px;top:-9999px" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div id="ts-widget"></div>
 <div class="dev"><button class="btn ghost" onclick="toggleDev()" title="Công cụ dev">⚙</button><div id="devnav" class="hidden"></div></div>
 
 <script>
-const CONFIG={endpoint:'https://script.google.com/macros/s/AKfycbwOU2gFiJElXZDKeJ5HKesmzUNSojnNRMuB4FtnaWrCqL4IlFHzpAWQyz5pWbc2WaWe/exec'};
+const CONFIG={endpoint:'https://script.google.com/macros/s/AKfycbwOU2gFiJElXZDKeJ5HKesmzUNSojnNRMuB4FtnaWrCqL4IlFHzpAWQyz5pWbc2WaWe/exec', sitekey:'0x4AAAAAAGouHRWVlFudHZEb'};
+var tsWidgetId=null, tsToken='';
+function tsOnload(){ if(CONFIG.sitekey){ tsWidgetId=turnstile.render('#ts-widget',{sitekey:CONFIG.sitekey,size:'invisible',callback:function(t){tsToken=t;doFinish();},'error-callback':function(){doFinish();},'timeout-callback':function(){doFinish();}}); } }
 const A={
  AGREE5:["Hoàn toàn không đồng ý","Không đồng ý","Trung lập","Đồng ý","Hoàn toàn đồng ý"],
  AGREE7:["Hoàn toàn không đồng ý","Rất không đồng ý","Hơi không đồng ý","Trung lập","Hơi đồng ý","Rất đồng ý","Hoàn toàn đồng ý"],
@@ -228,6 +232,10 @@ function pos(q,oi){const len=A[q.anchor].length;return q.rule==='direct'?(oi+1):
 function finish(){
   let bad=-1;for(let i=0;i<NPAGE;i++){if(!pageDone(i)){bad=i;break;}}
   if(bad>=0){page=bad;renderPage();markMiss();document.getElementById('pageErr').classList.remove('hidden');const m=document.querySelector('.card.miss');if(m)m.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(CONFIG.sitekey && window.turnstile && tsWidgetId!==null){ tsToken=''; try{turnstile.reset(tsWidgetId);}catch(_e){} turnstile.execute(tsWidgetId); }
+  else { doFinish(); }
+}
+function doFinish(){
   const acc={};FLAT.forEach((q,i)=>{(acc[q.dim]=acc[q.dim]||[]).push(pos(q,ans[i]));});
   const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,norm=(m,len)=>(m-1)/(len-1);
   const S={energy:norm(mean(acc.energy),5),eng:norm(mean(acc.eng),5),self:norm(mean(acc.self),5),res:norm(mean(acc.res),5),trust:norm(mean(acc.trust),7)};
@@ -244,6 +252,7 @@ function saveData(S){
   DEMO.forEach(function(d,di){payload[dk[di]]= d.num?(demo[di]!==undefined?demo[di]:''):(demo[di]!==undefined?d.o[demo[di]]:'');});
   payload.persona=pk.main;payload.persona_sec=pk.sec||'';
   payload.s_energy=S.energy.toFixed(3);payload.s_eng=S.eng.toFixed(3);payload.s_self=S.self.toFixed(3);payload.s_res=S.res.toFixed(3);payload.s_trust=S.trust.toFixed(3);
+  payload.ts=tsToken; payload.hp=(document.getElementById('hp')?document.getElementById('hp').value:'');
   if(CONFIG.endpoint){try{fetch(CONFIG.endpoint,{method:'POST',mode:'no-cors',body:JSON.stringify(payload)});}catch(e){}}
 }
 function pickPersona(S){const EH=S.energy>=0.5,GH=S.eng>=0.5;const rv={self:S.self,res:S.res,trust:S.trust};const so=Object.keys(rv).sort((a,b)=>rv[b]-rv[a]);return {main:MAP[EH][GH][so[0]],sec:(rv[so[0]]-rv[so[1]]<0.08)?MAP[EH][GH][so[1]]:null};}
@@ -276,7 +285,8 @@ function drawRadar(vals,labels){
   for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;x.fillStyle='#2f2a25';x.fillText(labels[i],cx+(R+16)*Math.cos(a),cy+(R+16)*Math.sin(a)+5);}
 }
 function demoFill(){FLAT.forEach((q,i)=>ans[i]=Math.floor(Math.random()*A[q.anchor].length));DEMO.forEach((d,di)=>demo[di]=d.num?(di===1?28:3):Math.floor(Math.random()*d.o.length));finish();}
-renderDevNav();
+if(/[?&]k=q8Zk3Mx7Pw2rV5n/.test(location.search)){renderDevNav();}else{var _dv=document.querySelector('.dev');if(_dv)_dv.style.display='none';}
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsOnload&render=explicit" async defer></script>
 </body>
 </html>
