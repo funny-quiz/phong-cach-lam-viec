@@ -58,7 +58,7 @@
   .mclose{position:absolute;top:10px;right:12px;border:none;background:#eee;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:1rem;line-height:1}
   .meters{margin:14px 0}
   .meter{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.92rem}
-  .meter .lbl{flex:1}.dots span{font-size:1rem}
+  .meter .lbl{flex:1}.dots{display:inline-flex;gap:3px;align-items:center}.dots .dot{width:12px;height:12px;border-radius:50%;border:1.6px solid var(--brand);box-sizing:border-box}.dots .dot.on{background:var(--brand)}
   .lvl{color:var(--muted);font-size:.8rem;width:46px;text-align:right}
   #result .sec p::first-letter{text-transform:uppercase}
   .sec{margin:14px 0}.sec h4{margin:0 0 4px;font-size:.98rem}
@@ -72,6 +72,7 @@
   #devnav button:hover{background:#eef5f2}
   canvas{display:block;margin:6px auto}
   input[type=number]{padding:10px;border-radius:8px;border:1px solid var(--line);width:140px;font-size:1rem}
+  .agesel{padding:11px 12px;border-radius:8px;border:1px solid var(--line);font-size:1rem;background:#fff;min-width:170px;cursor:pointer}
   .hero{text-align:center;padding:12px 0 2px}
   .hero-emoji{font-size:3rem;line-height:1}
   .hero h1{font-size:1.75rem;margin:.15em 0}
@@ -181,7 +182,7 @@ const BLOCKS=[
  {key:'LMWB',dim:'trust',title:'Sếp trực tiếp của bạn thường cư xử thế nào với bạn?',lead:'Hãy nghĩ về sếp trực tiếp của bạn, rồi cho biết mức độ đồng ý: người đó…',anchor:'AGREE7',rule:'rev',items:[
   'Cố tình nhấn mạnh tầm quan trọng của mình đối với bạn để khiến bạn làm theo.','Cố tình gieo dần quan điểm của họ vào bạn để thay đổi cách nghĩ của bạn mà bản thân bạn khó nhận ra.','Cố tình soi ra những sai sót trong suy nghĩ của bạn để khiến bạn phải nghe theo.','Đưa ra những lời hứa suông trong công việc để khiến bạn làm theo mệnh lệnh của mình.','Cố tình phá hoại các mối quan hệ của bạn với người khác nhằm cô lập và khiến bạn rốt cuộc phải lệ thuộc vào mình.','Cố tình thể hiện sự quan tâm giả tạo để khiến bạn thấy biết ơn và sẵn lòng phục tùng.','Cố tình nhấn mạnh quyền lực và địa vị của mình để khiến bạn phục tùng.','Đe dọa và hăm dọa bạn để khiến bạn không còn lựa chọn nào khác ngoài việc phục tùng.','Cố tình gán cho bạn một vai trò hoặc "cái mác" nào đó để khiến bạn hành xử đúng theo cái mác đó.','Cố tình tâng bốc bạn để khiến bạn đánh giá sai về bản thân, nhằm làm bạn thụt lùi hoặc thất bại.']}
 ];
-const DEMO=[{q:'Giới tính',o:['Nam','Nữ']},{q:'Tuổi của bạn',num:1,ph:'Nhập số tuổi'},{q:'Trình độ học vấn cao nhất',o:['THPT trở xuống','Trung cấp, Cao đẳng','Đại học','Sau đại học']},{q:'Số năm làm việc tại tổ chức hiện tại',num:1,ph:'Ví dụ 2.5'},{q:'Ngành của doanh nghiệp',o:['Sản xuất, chế biến','Xây dựng','Thương mại, bán lẻ, bán buôn','Công nghệ thông tin, viễn thông','Tài chính, ngân hàng, bảo hiểm','Y tế, giáo dục','Vận tải, logistics','Dịch vụ khác']},{q:'Phòng ban, chức năng công việc',o:['Ban lãnh đạo, điều hành','Tài chính, kế toán','Nhân sự, hành chính','Kinh doanh, bán hàng, marketing','Kỹ thuật, sản xuất, vận hành','Công nghệ thông tin','Chăm sóc khách hàng, dịch vụ','Khác']},{q:'Doanh nghiệp của bạn có khoảng bao nhiêu lao động?',o:['Dưới 10','10 đến 50','51 đến 100','101 đến 200','201 đến 500','Trên 500']}];
+const DEMO=[{q:'Giới tính',o:['Nam','Nữ']},{q:'Tuổi của bạn',drop:true,min:18,max:65},{q:'Trình độ học vấn cao nhất',o:['THPT trở xuống','Trung cấp, Cao đẳng','Đại học','Sau đại học']},{q:'Ngành của doanh nghiệp',o:['Sản xuất, chế biến','Xây dựng','Thương mại, bán lẻ, bán buôn','Công nghệ thông tin, viễn thông','Tài chính, ngân hàng, bảo hiểm','Y tế, giáo dục','Vận tải, logistics','Dịch vụ khác']},{q:'Phòng ban, chức năng công việc',o:['Ban lãnh đạo, điều hành','Tài chính, kế toán','Nhân sự, hành chính','Kinh doanh, bán hàng, marketing','Kỹ thuật, sản xuất, vận hành','Công nghệ thông tin','Chăm sóc khách hàng, dịch vụ','Khác']},{q:'Doanh nghiệp của bạn có khoảng bao nhiêu lao động?',o:['Dưới 10','10 đến 50','51 đến 100','101 đến 200','201 đến 500','Trên 500']}];
 
 const P={"lion": {"e": "🦁", "n": "Sư tử tự tin", "cd": "Bạn có sự tự tin của người biết mình có thể đóng góp điều gì. Khi cả nhóm còn cân nhắc ai sẽ nhận phần việc khó, bạn thường đã sẵn sàng bắt đầu. Công việc đang đem lại cho bạn nhiều hứng khởi, và sự chủ động ấy cũng giúp những người xung quanh mạnh dạn hơn.", "dm": ["tin vào giá trị của mình", "chủ động nhận trách nhiệm", "tạo khí thế bằng hành động"], "ct": "mình thường là người khởi động mọi thứ, từ một đầu việc mới đến tinh thần của cả nhóm. Có hôm bạn cũng muốn được làm theo nhịp của người khác một chút.", "gy": "ở đầu việc sắp tới, thử mời một đồng nghiệp nhận phần chủ trì và thống nhất phần bạn sẽ hỗ trợ. Bạn có thêm khoảng thở, người khác có dịp thử sức.", "ts": "có mục tiêu đáng theo đuổi, quyền chủ động và những đồng đội cùng nhận trách nhiệm."}, "bee": {"e": "🐝", "n": "Ong mật lành nghề", "cd": "Bạn tạo sự yên tâm bằng cách làm việc đến nơi đến chốn. Gặp việc khó, bạn thường muốn tìm ra cách xử lý, và thấy hài lòng khi kết quả thực sự tốt. Có lẽ vì vậy mà câu “giao bạn thì yên tâm” vừa là lời ghi nhận quen thuộc, vừa khiến danh sách công việc của bạn dài thêm một chút.", "dm": ["tay nghề vững", "chú ý đến chất lượng", "hào hứng khi giải quyết được việc khó"], "ct": "được tin tưởng rất vui, nhưng việc mới thường tìm đến trước khi việc cũ kịp xong. Đôi lúc, bạn cần thêm người cùng làm hơn là thêm một lời khen.", "gy": "chọn một việc hay được hỏi và ghi lại vài bước xử lý để đồng nghiệp có thể tự làm lần sau. Kinh nghiệm của bạn sẽ giúp ích ngay cả khi bạn đang bận.", "ts": "được dùng đúng chuyên môn, có thời gian làm kỹ và được ghi nhận cho chất lượng công việc."}, "dolphin": {"e": "🐬", "n": "Cá heo ăn ý", "cd": "Bạn có lợi thế là sự ăn ý với người cùng làm, đặc biệt là cấp trên. Biết cần hỏi ai, trao đổi lúc nào và làm rõ điều gì giúp bạn bắt tay vào việc với nhiều hứng khởi. Với bạn, một cuộc trao đổi tốt có thể tháo gỡ cả buổi loay hoay.", "dm": ["phối hợp nhịp nhàng", "trao đổi cởi mở với cấp trên", "sẵn lòng góp sức vào mục tiêu chung"], "ct": "làm cùng những người hiểu mình khiến công việc nhẹ nhàng hơn. Dù vậy, có lúc bạn vẫn cân nhắc khá lâu trước khi đưa ra ý kiến khác với số đông.", "gy": "trong lần trao đổi tới, thử đưa ra một đề xuất bạn thực sự muốn làm, kèm lý do cụ thể. Sự tin cậy sẵn có là điều kiện thuận lợi để hai bên bàn sâu hơn.", "ts": "mục tiêu được trao đổi rõ, ý kiến được lắng nghe và mọi người có thể hỏi nhau thẳng thắn."}, "cat": {"e": "🐱", "n": "Mèo nhỏ tự do", "cd": "Bạn biết giá trị của mình và khá rõ điều gì xứng đáng với thời gian của bạn. Năng lượng vẫn còn, nhưng lúc này bạn muốn làm tròn phần việc rồi dành chỗ cho những điều khác trong cuộc sống. Kết thúc ngày làm việc đúng giờ có thể là một phần trong kế hoạch của bạn.", "dm": ["tự chủ", "ý thức rõ giá trị bản thân", "biết dành năng lượng cho nhiều mặt của cuộc sống"], "ct": "chưa có nhiều lý do để dành thêm tâm sức cho công việc hiện tại. Những lời kêu gọi nhiệt tình hơn có lẽ cũng chưa chạm đúng điều bạn quan tâm.", "gy": "thử gọi tên một điều sẽ khiến công việc đáng đầu tư hơn với bạn: quyền tự chủ, cơ hội học hỏi hay một mục tiêu cụ thể. Điều đó giúp bạn rõ hơn mình muốn giữ nhịp hiện tại hay thay đổi điều gì.", "ts": "có phạm vi trách nhiệm rõ và được tin tưởng tự sắp xếp cách hoàn thành công việc."}, "fox": {"e": "🦊", "n": "Cáo đỏ tinh ranh", "cd": "Bạn có con mắt nghề nghiệp của người biết chỗ nào cần làm kỹ, chỗ nào có thể làm gọn. Khi gặp một quy trình nhiều bước, bạn dễ tự hỏi: “Có cách nào đơn giản hơn không?” Bạn vẫn đủ sức làm việc, dù lúc này muốn dùng chuyên môn để xử lý hiệu quả hơn là nhận thêm thật nhiều.", "dm": ["nhận ra điểm vướng trong cách làm", "vận dụng kinh nghiệm linh hoạt", "biết tập trung vào phần quyết định kết quả"], "ct": "mình xử lý được việc, nhưng chưa có nhiều hứng thú để đi xa hơn yêu cầu. Đôi khi phần khó nhất bạn đã giải quyết lại ít được chú ý vì kết quả trông quá gọn gàng.", "gy": "khi báo cáo một kết quả, thêm một câu về vấn đề bạn đã tháo gỡ hoặc công đoạn đã rút ngắn. Người khác sẽ dễ hiểu hơn giá trị của phần việc ấy.", "ts": "có bài toán cần kinh nghiệm thực tế và được tự chọn cách giải quyết."}, "owl": {"e": "🦉", "n": "Cú vọ bình tĩnh", "cd": "Bạn có một thuận lợi đáng quý: có thể trao đổi với cấp trên trên nền tảng tin cậy. Bạn vẫn còn năng lượng, dù chưa muốn dành quá nhiều tâm sức cho công việc lúc này. Một cuộc trao đổi rõ việc, rõ kỳ vọng có lẽ phù hợp với bạn hơn những lời thúc đẩy chung chung.", "dm": ["có sự tin cậy trong quan hệ với cấp trên", "giữ được khoảng cách để cân nhắc", "trao đổi có chừng mực"], "ct": "quan hệ làm việc vẫn tốt, nhưng động lực chưa theo kịp. Có thể bạn đang chờ một hướng đi rõ hơn trước khi quyết định dành thêm công sức.", "gy": "trong buổi trao đổi gần nhất, hỏi rõ đâu là ưu tiên thực sự và nói thêm phần việc bạn muốn tham gia. Một kỳ vọng cụ thể có thể giúp bạn biết nên đặt sức mình vào đâu.", "ts": "có không gian trao đổi thẳng thắn với cấp trên và được hiểu rõ mục đích của việc mình làm."}, "elephant": {"e": "🐘", "n": "Voi xám trách nhiệm", "cd": "Bạn giữ được niềm tin vào giá trị của mình và coi trọng những việc đã nhận. Dù gần đây ít năng lượng hơn, bạn vẫn muốn mọi thứ được thu xếp chu đáo. Câu “để tôi xem lại cho chắc” có thể rất quen với bạn, kể cả vào những ngày bạn chỉ mong được nghỉ sớm.", "dm": ["có trách nhiệm", "vững vàng về giá trị bản thân", "quan tâm đến kết quả chung"], "ct": "biết mình cần bớt việc, nhưng vẫn nghĩ đến chuyện ai sẽ tiếp nhận và liệu mọi thứ có ổn không. Chỉ riêng việc sắp xếp để nghỉ đôi khi cũng khiến bạn thấy mệt.", "gy": "chọn một đầu việc có thể chia sẻ, bàn giao rõ phần cần làm và thời điểm cần hỏi lại. Bạn sẽ dễ yên tâm hơn khi biết việc được tiếp nối ra sao.", "ts": "trách nhiệm được chia rõ và bạn có người cùng bàn bạc, cùng giải quyết.", "safe": 1}, "camel": {"e": "🐪", "n": "Lạc đà bền bỉ", "cd": "Vốn nghề là điều giúp bạn giữ được nhịp trong những công việc dài hơi. Bạn hiểu việc, nhớ những chỗ dễ vướng và vẫn muốn theo đến kết quả cuối cùng. Gần đây, cùng một đầu việc quen thuộc có thể đã cần nhiều sức hơn trước, dù bạn vẫn biết rõ cách làm.", "dm": ["chuyên môn chắc", "hiểu các bước cần thiết để hoàn thành việc", "kiên trì với mục tiêu đã nhận"], "ct": "kinh nghiệm vẫn giúp mình xử lý được việc, nên sự mệt mỏi dễ bị bỏ qua. Làm xong một ngày, bạn có thể chẳng còn muốn nghĩ thêm điều gì liên quan đến công việc.", "gy": "nhìn lại lịch tuần này và chọn một phần có thể giảm bớt: một cuộc họp, một đầu việc phụ hoặc một thời hạn cần thương lượng. Một khoảng nghỉ sẽ dễ thực hiện hơn khi có việc được điều chỉnh tương ứng.", "ts": "làm dự án cần kinh nghiệm, với tiến độ có khoảng nghỉ và khối lượng phù hợp.", "safe": 1}, "dog": {"e": "🐕", "n": "Cún cưng tận tâm", "cd": "Bạn coi trọng sự tin cậy giữa mình và những người cùng làm, nhất là cấp trên. Công việc vẫn có ý nghĩa với bạn, và bạn muốn hoàn thành phần mình để cả nhóm yên tâm. Chỉ là gần đây, câu “tôi hỗ trợ được” đôi khi được nói ra nhanh hơn lúc bạn kịp nhìn lại lịch của mình.", "dm": ["tận tâm với công việc chung", "coi trọng cam kết", "có nền tảng tin cậy để trao đổi và phối hợp"], "ct": "muốn giúp mọi người nhưng quỹ sức của mình đang ít đi. Từ chối thêm một việc nhỏ cũng có thể khiến bạn băn khoăn lâu hơn cần thiết.", "gy": "khi trao đổi với cấp trên, nêu cụ thể những việc đang có và hỏi việc nào nên được ưu tiên trước. Bạn có thể thể hiện trách nhiệm bằng cách nói rõ giới hạn hiện tại của mình.", "ts": "sự hỗ trợ có cả hai chiều và bạn có thể nói mình cần giúp mà không ngại ngần.", "safe": 1}, "turtle": {"e": "🐢", "n": "Rùa xanh giác ngộ", "cd": "Bạn vẫn biết mình có giá trị, kể cả khi công việc lúc này chưa đem lại nhiều hứng khởi. Năng lượng đang ít hơn, và bạn có thể muốn giữ ngày làm việc đơn giản, vừa sức. Hình ảnh chú rùa hợp với nhịp hiện tại của bạn: bước chậm, có khoảng riêng và chưa cần vội tăng tốc.", "dm": ["giữ được ý thức về giá trị bản thân", "có khoảng riêng trước áp lực xung quanh", "biết coi trọng những điều ngoài công việc"], "ct": "những việc từng khiến mình hào hứng giờ cần khá nhiều cố gắng để bắt đầu. Bạn muốn có khoảng nghỉ, nhưng chưa chắc đã biết nghỉ thế nào cho thật thoải mái.", "gy": "thử sắp một ngày nhẹ hơn, với một việc cần hoàn thành và một khoảng nghỉ cụ thể. Cuối ngày, để ý xem cách sắp xếp ấy có phù hợp với sức của bạn không.", "ts": "được làm việc với nhịp độ vừa sức, kỳ vọng rõ ràng và sự tôn trọng dành cho thời gian riêng.", "safe": 1}, "squirrel": {"e": "🐿️", "n": "Sóc nâu tích lũy", "cd": "Bạn có một kho kinh nghiệm để dựa vào, dù lúc này chưa thấy nhiều năng lượng hay hứng thú để sử dụng hết. Một câu hỏi đúng chuyên môn vẫn có thể khiến bạn muốn góp ý, rồi sau đó lại muốn quay về nhịp làm việc yên tĩnh. Những “hạt dự trữ” của bạn là các kỹ năng và cách xử lý đã tích luỹ qua thời gian.", "dm": ["có vốn chuyên môn để dựa vào", "nhận ra những vấn đề quen thuộc", "có kinh nghiệm giúp chọn phần việc vừa sức"], "ct": "biết mình có thể làm được, nhưng từ biết cách đến muốn bắt tay vào làm vẫn còn một khoảng cách. Những mục tiêu lớn lúc này có thể khiến bạn thấy nặng hơn là hào hứng.", "gy": "chọn một việc nhỏ, quen tay, có điểm kết thúc rõ để thử lại nhịp làm việc. Nếu thấy vừa sức, bạn có thể tính bước tiếp; chưa cần đặt ngay một mục tiêu lớn.", "ts": "được dùng đúng kinh nghiệm cho một nhiệm vụ cụ thể, với thời gian và khối lượng phù hợp.", "safe": 1}, "bear": {"e": "🐻", "n": "Gấu nâu ngủ đông", "cd": "Sự tin cậy với cấp trên là điểm tựa đáng quý của bạn lúc này. Khi năng lượng và hứng thú với công việc đều đang thấp, có người để trao đổi thật về tình hình của mình có thể giúp bạn bớt phải tự xoay xở. Gấu nghỉ đông hôm nay có lẽ cần một lịch làm việc dễ thở hơn là một kế hoạch bứt phá.", "dm": ["có nền tảng tin cậy với cấp trên", "coi trọng sự gắn bó trong quan hệ làm việc", "có điểm tựa để trao đổi nhu cầu hỗ trợ"], "ct": "việc thường ngày cũng tốn nhiều sức, còn những kế hoạch sắp tới chưa khiến bạn mong chờ. Có lúc bạn chỉ muốn có thêm khoảng yên để thu xếp lại mọi thứ.", "gy": "nếu thấy thoải mái, hẹn một cuộc trao đổi riêng với cấp trên về một điều chỉnh cụ thể bạn đang cần, như giảm việc phát sinh hoặc sắp lại thời hạn. Bạn có thể bắt đầu từ chuyện công việc, với mức chia sẻ phù hợp với mình.", "ts": "có người lắng nghe và cùng bạn điều chỉnh công việc về mức vừa sức.", "safe": 2}};
 const MAP={true:{true:{self:'lion',res:'bee',trust:'dolphin'},false:{self:'cat',res:'fox',trust:'owl'}},false:{true:{self:'elephant',res:'camel',trust:'dog'},false:{self:'turtle',res:'squirrel',trust:'bear'}}};
@@ -203,7 +204,7 @@ function closePersona(){document.getElementById('modal').classList.remove('show'
 
 let FLAT=[];
 BLOCKS.forEach((b,bi)=>{var n=0;b.items.forEach(it=>{const obj=(typeof it==='object');const isAttn=obj&&it.attn===true;if(!isAttn)n++;const code=isAttn?'ATTN':(b.key+n);const str=!obj;FLAT.push({block:bi,code:code,dim:isAttn?'attn':b.dim,anchor:str?b.anchor:it.a,rule:str?b.rule:it.r,text:str?it:it.t,attn:isAttn});});});
-const PAGES=[{t:'b',b:0},{t:'d',ds:[0,1],q:0},{t:'b',b:1},{t:'d',ds:[2],q:1},{t:'b',b:2},{t:'d',ds:[3],q:2},{t:'b',b:3},{t:'d',ds:[4],q:3},{t:'b',b:4},{t:'d',ds:[5],q:4},{t:'b',b:5},{t:'d',ds:[6],q:5}];
+const PAGES=[{t:'b',b:0},{t:'d',ds:[0,1],q:0},{t:'b',b:1},{t:'d',ds:[2],q:1},{t:'b',b:2},{t:'d',ds:[3],q:2},{t:'b',b:3},{t:'d',ds:[4],q:3},{t:'b',b:4},{t:'d',ds:[5],q:4},{t:'b',b:5}];
 const NPAGE=PAGES.length;
 let page=0; let startTime=0; const ans={}; const demo={};
 
@@ -237,13 +238,14 @@ function renderPage(){
       var opts='';for(var oi=0;oi<anc.length;oi++)opts+='<button class="num'+(ans[qi]===oi?' sel':'')+'" onclick="sel('+qi+','+oi+',this)">'+(oi+1)+'</button>';
       host.insertAdjacentHTML('beforeend','<div class="card" data-qi="'+qi+'"><p class="q">'+q.text+'</p><div class="scale">'+opts+'</div><div class="ends"><span>1. '+anc[0]+'</span><span>'+anc.length+'. '+anc[anc.length-1]+'</span></div></div>');
     });
-    document.getElementById('nextBtn').textContent='Tiếp';
+    document.getElementById('nextBtn').textContent=(page===NPAGE-1)?'Xem kết quả 🐾':'Tiếp';
   } else {
     quoteEl.innerHTML='<img class="qpic" src="img/'+quoteAnimals[pg.q]+'.png" alt="">“'+QUOTES[pg.q]+'”'; quoteEl.style.display='';
     leg.style.display='none';
     pg.ds.forEach(function(di){
       var d=DEMO[di], inner;
       if(d.num){inner='<input type="number" min="0" placeholder="'+(d.ph||'')+'" value="'+(demo[di]!==undefined?demo[di]:'')+'" oninput="demo['+di+']=this.value">';}
+      else if(d.drop){var o2='';for(var ag=d.min;ag<=d.max;ag++){o2+='<option value="'+ag+'"'+(String(demo[di])===String(ag)?' selected':'')+'>'+ag+'</option>';}inner='<select class="agesel" onchange="selDrop('+di+',this.value,this)"><option value="">Chọn tuổi...</option>'+o2+'</select>';}
       else{inner='<div class="scale" style="flex-wrap:wrap;gap:6px">'+d.o.map(function(l,oi){return '<button class="num'+(demo[di]===oi?' sel':'')+'" style="flex:1 1 40%" onclick="selDemo('+di+','+oi+',this)">'+l+'</button>';}).join('')+'</div>';}
       host.insertAdjacentHTML('beforeend','<div class="card" data-demo="'+di+'"><p class="q">'+d.q+'</p>'+inner+'</div>');
     });
@@ -255,6 +257,7 @@ function renderPage(){
 }
 function sel(qi,oi,el){ans[qi]=oi;el.parentNode.querySelectorAll('.num').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');el.closest('.card').classList.remove('miss');}
 function selDemo(di,oi,el){demo[di]=oi;el.parentNode.querySelectorAll('.num').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');el.closest('.card').classList.remove('miss');}
+function selDrop(di,val,el){demo[di]=val;el.closest('.card').classList.remove('miss');}
 function markMiss(){var pg=PAGES[page];
   if(pg.t==='b'){var bi=pg.b;BLOCKS[bi].items.forEach(function(it,k){var qi=qIndexOf(bi,k);if(ans[qi]===undefined){var c=document.querySelector('[data-qi="'+qi+'"]');if(c)c.classList.add('miss');}});}
   else{pg.ds.forEach(function(di){if(demo[di]===undefined||demo[di]===''){var c=document.querySelector('[data-demo="'+di+'"]');if(c)c.classList.add('miss');}});}
@@ -266,6 +269,7 @@ function nextPage(){
 function prevPage(){ if(page>0){page--;renderPage();} }
 function pos(q,oi){const len=A[q.anchor].length;return q.rule==='direct'?(oi+1):(len-oi);}
 function finish(){
+  if(!startTime)startTime=Date.now();
   let bad=-1;for(let i=0;i<NPAGE;i++){if(!pageDone(i)){bad=i;break;}}
   if(bad>=0){page=bad;renderPage();markMiss();document.getElementById('pageErr').classList.remove('hidden');const m=document.querySelector('.card.miss');if(m)m.scrollIntoView({behavior:'smooth',block:'center'});return;}
   if(CONFIG.sitekey && window.turnstile && tsWidgetId!==null){ tsToken=''; submitting=true; try{turnstile.reset(tsWidgetId);}catch(_e){} turnstile.execute(tsWidgetId); }
@@ -284,8 +288,8 @@ function saveData(S){
   FLAT.forEach(function(q,i){payload[q.code]=(ans[i]!==undefined?ans[i]+1:'');});
   var ai=-1;FLAT.forEach(function(q,i){if(q.code==='ATTN')ai=i;});
   payload.attention_ok=(ai>=0&&ans[ai]===4)?1:0;
-  var dk=['gender','age','education','tenure','industry','department','company_size'];
-  DEMO.forEach(function(d,di){payload[dk[di]]= d.num?(demo[di]!==undefined?demo[di]:''):(demo[di]!==undefined?d.o[demo[di]]:'');});
+  var dk=['gender','age','education','industry','department','company_size'];
+  DEMO.forEach(function(d,di){payload[dk[di]]= (d.num||d.drop)?(demo[di]!==undefined?demo[di]:''):(demo[di]!==undefined?d.o[demo[di]]:'');});
   payload.persona=pk.main;payload.persona_sec=pk.sec||'';
   payload.s_energy=S.energy.toFixed(3);payload.s_eng=S.eng.toFixed(3);payload.s_self=S.self.toFixed(3);payload.s_res=S.res.toFixed(3);payload.s_trust=S.trust.toFixed(3);
   payload.ts=tsToken; payload.hp=(document.getElementById('hp')?document.getElementById('hp').value:''); payload.is_test=DEV?1:0;
@@ -293,7 +297,7 @@ function saveData(S){
   if(!DEV){try{localStorage.setItem('fq_done','1');}catch(e){}}
 }
 function pickPersona(S){const EH=S.energy>=0.5,GH=S.eng>=0.5;const rv={self:S.self,res:S.res,trust:S.trust};const so=Object.keys(rv).sort((a,b)=>rv[b]-rv[a]);return {main:MAP[EH][GH][so[0]],sec:(rv[so[0]]-rv[so[1]]<0.08)?MAP[EH][GH][so[1]]:null};}
-function dots(v){const n=Math.round(v*5);let s='';for(let i=0;i<5;i++)s+=i<n?'●':'○';return s;}
+function dots(v){const n=Math.round(v*5);let s='';for(let i=0;i<5;i++)s+='<span class="dot'+(i<n?' on':'')+'"></span>';return s;}
 function lvl(v){return v<0.34?'Thấp':(v<0.67?'Vừa':'Cao');}
 function renderResult(S){
   const pk=pickPersona(S),p=P[pk.main],sec=pk.sec?P[pk.sec]:null;
@@ -312,7 +316,7 @@ function renderResult(S){
   document.getElementById('survey').classList.add('hidden');
   const r=document.getElementById('result');r.innerHTML=h;r.classList.remove('hidden');window.scrollTo(0,0);
   drawRadar(M.map(m=>m[1]),M.map(m=>m[0].split(' ')[0]));
-  setupShare(pk.main, p.n);
+  setupShare(pk.main, p.n, M);
 }
 function drawRadar(vals,labels){
   const c=document.getElementById('radar'),x=c.getContext('2d'),cx=140,cy=130,R=86,n=vals.length;
@@ -329,7 +333,7 @@ var SHARE_THEMES=[
  {a:'#e6f2fb',b:'#cfe6f7',t:'#2f5570'},
  {a:'#fdf6e3',b:'#f6e7b8',t:'#7a6520'}
 ];
-var shareImg=null, shareName='', shareDm=[], curTheme=0;
+var shareImg=null, shareName='', shareM=[], curTheme=0;
 function roundRect(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath();}
 function drawShareCard(ti){
   var c=document.getElementById('sharecard'); if(!c) return; var x=c.getContext('2d'); var W=c.width,H=c.height; var th=SHARE_THEMES[ti];
@@ -337,27 +341,25 @@ function drawShareCard(ti){
   x.save(); x.globalAlpha=.07; x.fillStyle=th.t;
   for(var py=34; py<H; py+=66){ for(var px=((py/66|0)%2?53:20); px<W; px+=66){ x.beginPath(); x.arc(px,py,6,0,2*Math.PI); x.fill(); } }
   x.restore();
-  roundRect(x,36,52,W-72,H-104,34); x.fillStyle='rgba(255,255,255,.86)'; x.fill();
+  roundRect(x,36,52,W-72,H-104,34); x.fillStyle='rgba(255,255,255,.9)'; x.fill();
   x.textAlign='center'; x.fillStyle=th.t;
-  x.font='bold 30px system-ui,sans-serif'; x.fillText('Phong cách đi làm của tôi', W/2, 120);
-  if(shareImg && shareImg.complete && shareImg.naturalWidth){ var iw=shareImg.naturalWidth, ih=shareImg.naturalHeight, bx=300, sc=Math.min(bx/iw, bx/ih), dw=iw*sc, dh=ih*sc; x.drawImage(shareImg, W/2-dw/2, 144+(bx-dh)/2, dw, dh); }
-  x.font='bold 44px system-ui,sans-serif'; x.fillText(shareName, W/2, 492);
-  var dm=(shareDm||[]).slice(0,3), py2=528;
-  x.font='500 18px system-ui,sans-serif';
-  var pw=0; for(var i=0;i<dm.length;i++){ var tw=x.measureText(dm[i]).width; if(tw>pw)pw=tw; } pw+=34;
-  for(var i=0;i<dm.length;i++){ var tx=dm[i].charAt(0).toUpperCase()+dm[i].slice(1); roundRect(x, W/2-pw/2, py2, pw, 34, 17); x.fillStyle='rgba(255,255,255,.95)'; x.strokeStyle=th.t; x.lineWidth=1; x.fill(); x.stroke(); x.fillStyle=th.t; x.fillText(tx, W/2, py2+23); py2+=44; }
+  x.font='bold 29px system-ui,sans-serif'; x.fillText('Phong cách đi làm của tôi', W/2, 106);
+  if(shareImg && shareImg.complete && shareImg.naturalWidth){ var iw=shareImg.naturalWidth, ih=shareImg.naturalHeight, bx=248, sc=Math.min(bx/iw, bx/ih), dw=iw*sc, dh=ih*sc; x.drawImage(shareImg, W/2-dw/2, 128+(bx-dh)/2, dw, dh); }
+  x.font='bold 42px system-ui,sans-serif'; x.fillText(shareName, W/2, 420);
+  var M=shareM||[], ry=470; x.textAlign='left';
+  for(var i=0;i<M.length;i++){ var lv=Math.round(M[i][1]*5); x.font='500 20px system-ui,sans-serif'; x.fillStyle=th.t; x.fillText(M[i][0], 68, ry+6); for(var d=0;d<5;d++){ x.beginPath(); x.arc(438+d*23, ry, 7.5, 0, 2*Math.PI); if(d<lv){ x.fillStyle=th.t; x.fill(); } else { x.strokeStyle=th.t; x.lineWidth=1.6; x.stroke(); } } ry+=46; }
+  x.textAlign='center';
 }
-function setupShare(key,name){
-  shareName=name; curTheme=0;
+function setupShare(key,name,M){
+  shareName=name; shareM=M||[]; curTheme=0;
   var sw=document.getElementById('swatches'); if(sw){ sw.innerHTML=SHARE_THEMES.map(function(t,i){return '<button class="sw'+(i===0?' on':'')+'" style="background:'+t.b+'" onclick="pickTheme('+i+')"></button>';}).join(''); }
-  shareDm=(P[key]&&P[key].dm)?P[key].dm:[];
   shareImg=new Image(); shareImg.onload=function(){drawShareCard(curTheme);}; shareImg.src='img/'+key+'.png';
   if(shareImg.complete) drawShareCard(curTheme);
 }
 function pickTheme(i){ curTheme=i; var sw=document.querySelectorAll('#swatches .sw'); for(var j=0;j<sw.length;j++) sw[j].classList.toggle('on',j===i); drawShareCard(i); }
 function downloadCard(){ var c=document.getElementById('sharecard'); if(!c) return; var a=document.createElement('a'); a.download='phong-cach-di-lam.png'; a.href=c.toDataURL('image/png'); a.click(); }
 function shareCard(){ var c=document.getElementById('sharecard'); if(!c) return; if(c.toBlob){ c.toBlob(function(blob){ var file=new File([blob],'phong-cach-di-lam.png',{type:'image/png'}); if(navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file], title:'Phong cách đi làm của tôi'}).catch(function(){}); } else { downloadCard(); } }); } else { downloadCard(); } }
-function demoFill(){FLAT.forEach((q,i)=>ans[i]=Math.floor(Math.random()*A[q.anchor].length));DEMO.forEach((d,di)=>demo[di]=d.num?(di===1?28:3):Math.floor(Math.random()*d.o.length));finish();}
+function demoFill(){startTime=Date.now()-Math.floor(Math.random()*240+120)*1000;FLAT.forEach((q,i)=>ans[i]=Math.floor(Math.random()*A[q.anchor].length));DEMO.forEach((d,di)=>demo[di]=d.drop?28:Math.floor(Math.random()*d.o.length));finish();}
 function copyInvite(){ var url=location.origin+location.pathname; var text='Mình vừa thử quiz "Phong cách đi làm của bạn là gì?" xem ở công sở mình giống kiểu nào, vui phết 🐾 Bạn thử xem sao nha: '+url; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){alert('Đã copy lời rủ kèm link rồi, dán gửi bạn bè nhé 💌');},function(){window.prompt('Copy dòng này gửi bạn bè nhé:',text);}); } else { window.prompt('Copy dòng này gửi bạn bè nhé:',text); } }
 function applyRepeatGuard(){ if(DEV) return; var done=false; try{done=localStorage.getItem('fq_done')==='1';}catch(e){} if(!done) return; var hero=document.querySelector('#intro .hero'); if(!hero) return; hero.innerHTML='<div class="hero-emoji">🌿</div><h1>Bạn đã hoàn thành khảo sát rồi!</h1><p class="sub">Cảm ơn bạn thật nhiều, mỗi câu trả lời đều giúp ích cho nghiên cứu nha. 💛</p><p style="margin:14px 0 6px"><button class="btn big" onclick="letOtherDo()">Người khác muốn làm →</button></p><p class="tiny">Nếu có người khác dùng chung máy này muốn tham gia, cứ bấm nút trên nhé.</p>'; }
 function letOtherDo(){ try{localStorage.removeItem('fq_done');}catch(e){} location.reload(); }
