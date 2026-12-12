@@ -149,8 +149,8 @@ function tsOnload(){ if(CONFIG.sitekey){ try{ tsWidgetId=turnstile.render('#ts-w
 const A={
  AGREE5:["Hoàn toàn không đồng ý","Không đồng ý","Trung lập","Đồng ý","Hoàn toàn đồng ý"],
  AGREE7:["Hoàn toàn không đồng ý","Rất không đồng ý","Hơi không đồng ý","Trung lập","Hơi đồng ý","Rất đồng ý","Hoàn toàn đồng ý"],
- MUCDO:["Rất nhiều","Nhiều","Vừa phải","Ít","Rất ít"],
- TS_JB:["Luôn luôn","Thường xuyên","Thỉnh thoảng","Hiếm khi","Hầu như không"],
+ MUCDO:["Rất ít","Ít","Vừa phải","Nhiều","Rất nhiều"],
+ TS_JB:["Hầu như không","Hiếm khi","Thỉnh thoảng","Thường xuyên","Luôn luôn"],
  TS_QQ:["Không bao giờ","Hiếm khi","Thỉnh thoảng","Thường xuyên","Luôn luôn"]
 };
 const TABS=["Bản thân","Cách làm việc","Dự định","Cảm nhận","Công việc","Quản lý","Thông tin"];
@@ -173,13 +173,13 @@ const BLOCKS=[
  {key:'OBSE',dim:'self',title:'Cảm nhận của bạn khi làm việc.',lead:'Cho biết mức độ đồng ý của bạn với mỗi câu.',anchor:'AGREE5',rule:'direct',items:[
   'Tôi có chỗ đứng ở nơi này.','Tôi được coi trọng ở nơi này.','Tôi là người đóng vai trò quan trọng ở nơi này.','Tôi được tin cậy ở nơi này.','Mọi người đặt niềm tin vào tôi ở nơi này.',{t:'Một câu nhỏ xíu để chắc là bạn vẫn còn tỉnh táo nha (cảm ơn bạn nhiều 🐾). Câu này bạn chọn giúp số 5 nhé!',a:'AGREE5',r:'direct',attn:true},'Tôi có thể tạo ra sự thay đổi ở nơi này.','Tôi là người có giá trị ở nơi này.','Tôi là người có ích ở nơi này.','Tôi làm việc hiệu quả ở nơi này.','Tôi có tinh thần hợp tác ở nơi này.']},
  {key:'JB',dim:'energy',title:'Năng lượng khi làm việc của bạn',lead:'Chọn mức phù hợp với bạn.',items:[
-  {t:'Công việc có khiến bạn cảm thấy rất mệt mỏi về tinh thần không?',a:'MUCDO',r:'direct'},
-  {t:'Bạn có cảm thấy kiệt sức vì công việc của mình không?',a:'MUCDO',r:'direct'},
-  {t:'Công việc có khiến bạn cảm thấy bực bội không?',a:'MUCDO',r:'direct'},
-  {t:'Bạn có cảm thấy mệt rã rời khi kết thúc ngày làm việc không?',a:'TS_JB',r:'direct'},
-  {t:'Mỗi sáng, bạn có cảm thấy cạn kiệt năng lượng khi nghĩ đến việc lại phải làm việc thêm một ngày nữa không?',a:'TS_JB',r:'direct'},
-  {t:'Bạn có cảm thấy mỗi giờ làm việc đều khiến bạn mệt mỏi không?',a:'TS_JB',r:'direct'},
-  {t:'Bạn có đủ năng lượng dành cho gia đình và bạn bè trong lúc rảnh rỗi không?',a:'TS_JB',r:'rev'}]},
+  {t:'Công việc có khiến bạn cảm thấy rất mệt mỏi về tinh thần không?',a:'MUCDO',r:'rev'},
+  {t:'Bạn có cảm thấy kiệt sức vì công việc của mình không?',a:'MUCDO',r:'rev'},
+  {t:'Công việc có khiến bạn cảm thấy bực bội không?',a:'MUCDO',r:'rev'},
+  {t:'Bạn có cảm thấy mệt rã rời khi kết thúc ngày làm việc không?',a:'TS_JB',r:'rev'},
+  {t:'Mỗi sáng, bạn có cảm thấy cạn kiệt năng lượng khi nghĩ đến việc lại phải làm việc thêm một ngày nữa không?',a:'TS_JB',r:'rev'},
+  {t:'Bạn có cảm thấy mỗi giờ làm việc đều khiến bạn mệt mỏi không?',a:'TS_JB',r:'rev'},
+  {t:'Bạn có đủ năng lượng dành cho gia đình và bạn bè trong lúc rảnh rỗi không?',a:'TS_JB',r:'direct'}]},
  {key:'LMWB',dim:'trust',title:'Sếp trực tiếp của bạn thường cư xử thế nào với bạn?',lead:'Hãy nghĩ về sếp trực tiếp của bạn, rồi cho biết mức độ đồng ý: người đó…',anchor:'AGREE7',rule:'rev',items:[
   'Cố tình nhấn mạnh tầm quan trọng của mình đối với bạn để khiến bạn làm theo.','Cố tình gieo dần quan điểm của họ vào bạn để thay đổi cách nghĩ của bạn mà bản thân bạn khó nhận ra.','Cố tình soi ra những sai sót trong suy nghĩ của bạn để khiến bạn phải nghe theo.','Đưa ra những lời hứa suông trong công việc để khiến bạn làm theo mệnh lệnh của mình.','Cố tình phá hoại các mối quan hệ của bạn với người khác nhằm cô lập và khiến bạn rốt cuộc phải lệ thuộc vào mình.','Cố tình thể hiện sự quan tâm giả tạo để khiến bạn thấy biết ơn và sẵn lòng phục tùng.','Cố tình nhấn mạnh quyền lực và địa vị của mình để khiến bạn phục tùng.','Đe dọa và hăm dọa bạn để khiến bạn không còn lựa chọn nào khác ngoài việc phục tùng.','Cố tình gán cho bạn một vai trò hoặc "cái mác" nào đó để khiến bạn hành xử đúng theo cái mác đó.','Cố tình tâng bốc bạn để khiến bạn đánh giá sai về bản thân, nhằm làm bạn thụt lùi hoặc thất bại.']}
 ];
@@ -285,7 +285,7 @@ function doFinish(){
 }
 function saveData(S){
   var pk=pickPersona(S);
-  var payload={id:'r'+Date.now()+'_'+Math.floor(Math.random()*100000), time:new Date().toISOString(), duration_sec: startTime?Math.round((Date.now()-startTime)/1000):''};
+  var payload={id:'r'+Date.now()+'_'+Math.floor(Math.random()*100000), time:new Date().toLocaleString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}), duration_sec: startTime?Math.round((Date.now()-startTime)/1000):''};
   FLAT.forEach(function(q,i){payload[q.code]=(ans[i]!==undefined?ans[i]+1:'');});
   var ai=-1;FLAT.forEach(function(q,i){if(q.code==='ATTN')ai=i;});
   payload.attention_ok=(ai>=0&&ans[ai]===4)?1:0;
