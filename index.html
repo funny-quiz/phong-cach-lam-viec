@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Phong cách đi làm của bạn là gì?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   :root{--bg:#eef3f9;--card:#fff;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand2:#06b6d4;--brand-d:#1e40af;--line:#e3e9f1;--soft:#eef4ff;}
   *{box-sizing:border-box}
@@ -96,7 +97,40 @@
   .terms summary::before{content:"▸ "}
   .terms[open] summary::before{content:"▾ "}
   .terms ul{font-size:.84rem;color:var(--muted);padding-left:18px;margin:8px 0 0;line-height:1.65}
-  .sharebox canvas{width:270px;max-width:100%;height:auto;display:block;margin:6px auto;border-radius:16px;box-shadow:0 3px 12px rgba(0,0,0,.14)}
+  .rc{width:360px;max-width:100%;margin:0 auto;background:var(--rca);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,.14);text-align:left}
+  .rc-hdr{background:var(--rct);color:#fff;padding:13px 16px 11px;text-align:center}
+  .rc-mla{font-weight:700;font-size:11px;letter-spacing:4px;opacity:.82}
+  .rc-name{font-weight:800;font-size:26px;line-height:1.05;margin-top:1px}
+  .rc-chips{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+  .rc-chip{background:rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:3px 9px;font-weight:700;font-size:11px}
+  .rc-body{padding:11px;display:flex;flex-direction:column;gap:9px}
+  .rc-block{background:#fff;border-radius:14px;padding:10px 13px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .rc-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:9px;align-items:stretch}
+  .rc-avawrap{background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:5px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .rc-ava{width:100%;max-width:130px;height:auto;aspect-ratio:1/1;object-fit:contain}
+  .rc-rstats{display:flex;flex-direction:column;gap:9px}
+  .rc-rarebox{background:#fff;border-radius:14px;padding:9px 7px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.05);font-size:12.5px;color:var(--rct);font-weight:600}
+  .rc-rarebox b{font-weight:800;font-size:28px;display:block;line-height:1}
+  .rc-hl{background:var(--rct);color:#fff;border-radius:14px;padding:10px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center}
+  .rc-hl .l{font-size:9.5px;letter-spacing:1.2px;opacity:.8;font-weight:700}
+  .rc-hl .d{font-weight:800;font-size:16px;margin:2px 0 1px;line-height:1.08}
+  .rc-hl .c{font-size:12px;font-weight:600;opacity:.9}
+  .rc-lbl{font-weight:800;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--rct);opacity:.72;margin-bottom:6px}
+  .rc-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px;font-weight:600}
+  .rc-bar .nm{width:122px;flex:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .rc-bar .tr{flex:1;height:9px;background:#e9ebf0;border-radius:5px;overflow:hidden}
+  .rc-bar .tr i{display:block;height:100%;background:var(--rct);border-radius:5px}
+  .rc-bar .pc{width:36px;text-align:right;font-weight:800;color:var(--rct);font-size:11px}
+  .rc-g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .rc-txt{font-size:12px;line-height:1.45;color:#334155}
+  .rc-besties{display:flex;gap:8px}
+  .rc-b{flex:1;text-align:center;background:var(--rca);border-radius:11px;padding:6px 3px}
+  .rc-b img{width:48px;height:48px;object-fit:contain}
+  .rc-b span{display:block;font-weight:700;font-size:11.5px;color:var(--rct);margin-top:1px}
+  .rc-tag{text-align:center;font-style:italic;font-weight:600;font-size:14px;color:var(--rct);padding:2px 6px}
+  .rc-swatches{display:flex;gap:10px;justify-content:center;margin-top:14px}
+  .rc-sw{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer}
+  .rc-sw.on{outline:2px solid var(--ink)}
   .swatches{display:flex;gap:10px;justify-content:center;margin-top:10px}
   .swatches .sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
   .swatches .sw.on{outline:2px solid var(--brand);outline-offset:2px}
@@ -315,13 +349,13 @@ function renderResult(S){
   if(sec)h+='<div class="sec"><h4>Một chút nét '+sec.e+' '+sec.n+'</h4><p>'+sec.cd+'</p></div>';
   h+='</div>';
   if(p.safe)h+='<div class="safe">💛 '+(p.safe===2?'Nếu dạo này bạn thấy cạn kiệt kéo dài, hãy nhẹ nhàng hơn với bản thân và cho mình quyền được nghỉ ngơi, được quan tâm đúng mức nhé.':'Nếu cảm giác cạn sức kéo dài, hãy nhớ dành cho mình sự nghỉ ngơi và quan tâm mà bạn xứng đáng nhé.')+'</div>';
-  h+='<div class="card sharebox"><h4 style="text-align:center;margin:0 0 4px">Lưu ảnh khoe kết quả 🎉</h4><p class="sub" style="text-align:center;margin:0 0 6px">Chọn màu rồi tải ảnh về nhé</p><canvas id="sharecard" width="600" height="720"></canvas><div class="swatches" id="swatches"></div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="downloadCard()">Tải ảnh về</button></div></div><p class="foot" style="text-align:center;margin-top:16px">Cảm ơn bạn đã dành vài phút, câu trả lời giúp ích rất nhiều cho nghiên cứu. 🌿</p>';
+  h+='<div class="card sharebox"><h4 style="text-align:center;margin:0 0 4px">Khoe kết quả của bạn 🎉</h4><p class="sub" style="text-align:center;margin:0 0 10px">Chọn màu rồi tải ảnh về (hoặc chụp màn hình) nhé</p><div id="sharecardbox"></div><div class="rc-swatches" id="rcsw"></div><div style="text-align:center;margin-top:14px"><button class="btn" onclick="downloadCard()">Tải ảnh về</button></div></div><p class="foot" style="text-align:center;margin-top:16px">Cảm ơn bạn đã dành vài phút, câu trả lời giúp ích rất nhiều cho nghiên cứu. 🌿</p>';
   h+='<div class="roster"><div style="font-weight:700;color:#2563eb;padding:14px 2px 8px">Khám phá cả 12 phong cách đi làm, bấm vào từng nhân vật để xem chi tiết nhé 🐾</div><div class="rgrid">'+ROSTER.map(k=>'<div class="rcard" onclick="openPersona(\''+k+'\')">'+thumb(k)+'<div class="rname">'+P[k].n+'</div></div>').join('')+'</div></div>';
   h+='<div class="modal" id="modal" onclick="if(event.target===this)closePersona()"><div class="modalbox"><button class="mclose" onclick="closePersona()">✕</button><div id="modalContent"></div></div></div>';
   document.getElementById('survey').classList.add('hidden');
   const r=document.getElementById('result');r.innerHTML=h;r.classList.remove('hidden');window.scrollTo(0,0);
   drawRadar(M.map(m=>m[1]),M.map(m=>m[0].split(' ')[0]));
-  setupShare(pk.main, p.n, M);
+  buildRichCard(pk, M, p);
 }
 function drawRadar(vals,labels){
   const c=document.getElementById('radar'),x=c.getContext('2d'),cx=140,cy=130,R=86,n=vals.length;
@@ -338,7 +372,7 @@ var SHARE_THEMES=[
  {a:'#e6f2fb',b:'#cfe6f7',t:'#2f5570'},
  {a:'#fdf6e3',b:'#f6e7b8',t:'#7a6520'}
 ];
-var shareImg=null, shareName='', shareM=[], shareSumm='', curTheme=0;
+var RC_THEME=0, rcData=null;
 function roundRect(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath();}
 function wrapLines(x,text,maxW){var words=text.split(' '),lines=[],line='';for(var i=0;i<words.length;i++){var test=line?line+' '+words[i]:words[i];if(x.measureText(test).width>maxW&&line){lines.push(line);line=words[i];}else line=test;}if(line)lines.push(line);return lines;}
 const SUMM={
@@ -355,45 +389,29 @@ const SUMM={
   squirrel:'Bạn có một kho kinh nghiệm để dựa vào, dù lúc này chưa thấy nhiều năng lượng hay hứng thú để dùng hết. Những "hạt dự trữ" ấy là kỹ năng tích luỹ qua thời gian.',
   bear:'Sự tin cậy với sếp là điểm tựa đáng quý của bạn lúc này. Khi năng lượng và hứng thú đều đang thấp, có người để trao đổi thật giúp bạn bớt phải tự xoay xở.'
 };
-function drawShareCard(ti){
-  var c=document.getElementById('sharecard'); if(!c) return; var x=c.getContext('2d'); var W=c.width; var th=SHARE_THEMES[ti];
-  x.font='400 19px system-ui,sans-serif'; var slines=wrapLines(x, shareSumm||'', W-108-36).slice(0,5);
-  var attrsBottom=436+(5-1)*48+10, boxTop=attrsBottom+22, boxH=slines.length*26+22, H=boxTop+boxH+66;
-  c.height=H; x=c.getContext('2d');
-  var g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,th.a); g.addColorStop(1,th.b); x.fillStyle=g; x.fillRect(0,0,W,H);
-  x.save(); x.globalAlpha=.07; x.fillStyle=th.t;
-  for(var py=34; py<H; py+=66){ for(var px=((py/66|0)%2?53:20); px<W; px+=66){ x.beginPath(); x.arc(px,py,6,0,2*Math.PI); x.fill(); } }
-  x.restore();
-  roundRect(x,32,46,W-64,H-92,32); x.fillStyle='rgba(255,255,255,.9)'; x.fill();
-  x.textAlign='center'; x.fillStyle=th.t;
-  x.font='bold 28px system-ui,sans-serif'; x.fillText('Phong cách đi làm của tôi', W/2, 88);
-  var MM=shareM||[], n=MM.length, i, a;
-  if(shareImg && shareImg.complete && shareImg.naturalWidth){ var iw=shareImg.naturalWidth, ih=shareImg.naturalHeight, bx=228, sc=Math.min(bx/iw, bx/ih), dw=iw*sc, dh=ih*sc; x.drawImage(shareImg, 162-dw/2, 108+(bx-dh)/2, dw, dh); }
-  if(n){ var rcx=432, rcy=218, rR=82, vals=MM.map(function(m){return m[1];});
-    x.strokeStyle='rgba(0,0,0,.13)'; x.lineWidth=1;
-    for(var ring=1;ring<=4;ring++){ x.beginPath(); for(i=0;i<n;i++){ a=-Math.PI/2+i*2*Math.PI/n; var r=rR*ring/4; i?x.lineTo(rcx+r*Math.cos(a),rcy+r*Math.sin(a)):x.moveTo(rcx+r*Math.cos(a),rcy+r*Math.sin(a)); } x.closePath(); x.stroke(); }
-    x.beginPath(); for(i=0;i<n;i++){ a=-Math.PI/2+i*2*Math.PI/n; x.moveTo(rcx,rcy); x.lineTo(rcx+rR*Math.cos(a),rcy+rR*Math.sin(a)); } x.stroke();
-    x.beginPath(); for(i=0;i<n;i++){ a=-Math.PI/2+i*2*Math.PI/n; var rr=rR*Math.max(.05,vals[i]); i?x.lineTo(rcx+rr*Math.cos(a),rcy+rr*Math.sin(a)):x.moveTo(rcx+rr*Math.cos(a),rcy+rr*Math.sin(a)); } x.closePath();
-    x.save(); x.globalAlpha=.22; x.fillStyle=th.t; x.fill(); x.restore(); x.strokeStyle=th.t; x.lineWidth=2; x.stroke();
-    x.font='16px system-ui,sans-serif'; x.fillStyle=th.t; for(i=0;i<n;i++){ a=-Math.PI/2+i*2*Math.PI/n; x.fillText(MM[i][0].split(' ')[0], rcx+(rR+13)*Math.cos(a), rcy+(rR+13)*Math.sin(a)+5); } }
-  x.fillStyle=th.t; x.font='bold 40px system-ui,sans-serif'; x.textAlign='center'; x.fillText(shareName, W/2, 388);
-  var ry=436; x.textAlign='left';
-  for(var j=0;j<MM.length;j++){ var lv=Math.round(MM[j][1]*5); x.font='500 20px system-ui,sans-serif'; x.fillStyle=th.t; x.fillText(MM[j][0], 58, ry+6); for(var d=0;d<5;d++){ x.beginPath(); x.arc(432+d*23, ry, 7.5, 0, 2*Math.PI); if(d<lv){ x.fillStyle=th.t; x.fill(); } else { x.strokeStyle=th.t; x.lineWidth=1.6; x.stroke(); } } ry+=48; }
-  roundRect(x,54,boxTop,W-108,boxH,18); x.fillStyle=th.a; x.fill();
-  x.textAlign='left'; x.fillStyle='#433d34'; x.font='400 19px system-ui,sans-serif';
-  var ly=boxTop+30;
-  for(i=0;i<slines.length;i++){ x.fillText(slines[i], 74, ly); ly+=26; }
-  x.textAlign='center';
+const CHIPS={lion:['#TựTin','#ChủĐộng','#TạoKhíThế'],bee:['#LànhNghề','#ChỉnChu','#ĐángTinCậy'],dolphin:['#ĂnÝ','#PhốiHợp','#CởiMở'],cat:['#TựChủ','#BiếtGiáTrị','#CânBằng'],fox:['#TinhÝ','#HiệuQuả','#LinhHoạt'],owl:['#BìnhTĩnh','#TinCậy','#GiữNhịp'],elephant:['#TráchNhiệm','#VữngVàng','#ChuĐáo'],camel:['#BềnBỉ','#RànhViệc','#KiênTrì'],dog:['#TậnTâm','#GiữChữTín','#GắnKết'],turtle:['#ChậmMàChắc','#KhoảngRiêng','#VừaSức'],squirrel:['#DàyKinhNghiệm','#ChắcTay','#VừaSức'],bear:['#CầnĐiểmTựa','#DễThở','#TinỞSếp']};
+const TAG={lion:'Tự tin, chủ động, kéo cả nhóm đi lên.',bee:'Giao là yên tâm, làm tới nơi tới chốn.',dolphin:'Ăn ý với mọi người, phối hợp mượt mà.',cat:'Biết giá trị mình, làm xong là sống đời mình.',fox:'Nhìn ra chỗ cần làm kỹ, chỗ nên làm gọn.',owl:'Bình tĩnh, tin cậy, giữ nhịp riêng.',elephant:'Trách nhiệm, chắc tay, lo tới cùng.',camel:'Bền bỉ, rành việc, theo tới kết quả.',dog:'Tận tâm, giữ chữ tín với cả nhóm.',turtle:'Chậm mà chắc, giữ khoảng riêng vừa sức.',squirrel:'Kho kinh nghiệm dày, chọn việc vừa sức.',bear:'Cần điểm tựa và một nhịp dễ thở.'};
+const BEST={lion:['cat','elephant'],cat:['lion','turtle'],elephant:['lion','turtle'],turtle:['cat','elephant'],bee:['fox','camel'],fox:['bee','squirrel'],camel:['bee','squirrel'],squirrel:['fox','camel'],dolphin:['owl','dog'],owl:['dolphin','bear'],dog:['dolphin','bear'],bear:['owl','dog']};
+function buildRichCard(pk,M,p){ rcData={pk:pk,M:M,p:p}; rcRender(); var sw=document.getElementById('rcsw'); if(sw) sw.innerHTML=SHARE_THEMES.map(function(t,i){return '<span class="rc-sw'+(i===RC_THEME?' on':'')+'" style="background:'+t.b+'" onclick="rcTheme('+i+')"></span>';}).join(''); }
+function rcTheme(i){ RC_THEME=i; rcRender(); var s=document.querySelectorAll('#rcsw .rc-sw'); for(var j=0;j<s.length;j++) s[j].classList.toggle('on',j===i); }
+function rcRender(){
+  if(!rcData) return; var box=document.getElementById('sharecardbox'); if(!box) return;
+  var pk=rcData.pk, M=rcData.M, p=rcData.p, key=pk.main, th=SHARE_THEMES[RC_THEME], i, strong=0;
+  for(i=1;i<M.length;i++){ if(M[i][1]>M[strong][1]) strong=i; }
+  var bars=M.map(function(m){ return '<div class="rc-bar"><span class="nm">'+m[0]+'</span><div class="tr"><i style="width:'+Math.round(Math.max(.06,m[1])*100)+'%"></i></div><b class="pc">'+lvl(m[1])+'</b></div>'; }).join('');
+  var chips=(CHIPS[key]||[]).map(function(c){return '<span class="rc-chip">'+c+'</span>';}).join('');
+  var best=(BEST[key]||[]).map(function(k){return '<div class="rc-b"><img src="img/'+k+'.png" alt=""><span>'+P[k].n+'</span></div>';}).join('');
+  var hero='<div class="rc-block rc-hero"><div class="rc-avawrap"><img class="rc-ava" src="img/'+key+'.png" alt=""></div><div class="rc-rstats"><div class="rc-rarebox">Phong cách của bạn hôm nay 🐾</div><div class="rc-hl"><div class="l">NỔI BẬT NHẤT</div><div class="d">'+M[strong][0]+'</div><div class="c">mức '+lvl(M[strong][1])+'</div></div></div></div>';
+  box.innerHTML='<div class="rc" style="--rct:'+th.t+';--rca:'+th.a+';--rcb:'+th.b+'">'+
+    '<div class="rc-hdr"><div class="rc-mla">MÌNH LÀ</div><div class="rc-name">'+p.n+'</div><div class="rc-chips">'+chips+'</div></div>'+
+    '<div class="rc-body">'+hero+
+      '<div class="rc-block"><div class="rc-lbl">Điểm mạnh của bạn</div>'+bars+'</div>'+
+      '<div class="rc-g2"><div class="rc-block"><div class="rc-lbl">Đồng nghiệp nói gì</div><div class="rc-txt">'+(SUMM[key]||p.cd)+'</div></div><div class="rc-block"><div class="rc-lbl">Toả sáng nhất khi</div><div class="rc-txt">'+(p.ts.charAt(0).toUpperCase()+p.ts.slice(1))+'</div></div></div>'+
+      '<div class="rc-block"><div class="rc-lbl">Cạ cứng với</div><div class="rc-besties">'+best+'</div></div>'+
+      '<div class="rc-tag">“'+(TAG[key]||'')+'”</div>'+
+    '</div></div>';
 }
-function setupShare(key,name,M){
-  shareName=name; shareM=M||[]; shareSumm=SUMM[key]||''; curTheme=0;
-  var sw=document.getElementById('swatches'); if(sw){ sw.innerHTML=SHARE_THEMES.map(function(t,i){return '<button class="sw'+(i===0?' on':'')+'" style="background:'+t.b+'" onclick="pickTheme('+i+')"></button>';}).join(''); }
-  shareImg=new Image(); shareImg.onload=function(){drawShareCard(curTheme);}; shareImg.src='img/'+key+'.png';
-  if(shareImg.complete) drawShareCard(curTheme);
-}
-function pickTheme(i){ curTheme=i; var sw=document.querySelectorAll('#swatches .sw'); for(var j=0;j<sw.length;j++) sw[j].classList.toggle('on',j===i); drawShareCard(i); }
-function downloadCard(){ var c=document.getElementById('sharecard'); if(!c) return; var a=document.createElement('a'); a.download='phong-cach-di-lam.png'; a.href=c.toDataURL('image/png'); a.click(); }
-function shareCard(){ var c=document.getElementById('sharecard'); if(!c) return; if(c.toBlob){ c.toBlob(function(blob){ var file=new File([blob],'phong-cach-di-lam.png',{type:'image/png'}); if(navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file], title:'Phong cách đi làm của tôi'}).catch(function(){}); } else { downloadCard(); } }); } else { downloadCard(); } }
+function downloadCard(){ var el=document.querySelector('#sharecardbox .rc'); if(!el) return; if(typeof html2canvas==='undefined'){ alert('Bạn có thể chụp màn hình thẻ để lưu nhé 📸'); return; } html2canvas(el,{scale:2,backgroundColor:null,useCORS:true}).then(function(c){ var a=document.createElement('a'); a.download='phong-cach-di-lam.png'; a.href=c.toDataURL('image/png'); a.click(); }).catch(function(){ alert('Chụp màn hình thẻ để lưu nhé 📸'); }); }
 function demoFill(){startTime=Date.now()-Math.floor(Math.random()*240+120)*1000;FLAT.forEach((q,i)=>ans[i]=Math.floor(Math.random()*A[q.anchor].length));DEMO.forEach((d,di)=>demo[di]=d.drop?28:Math.floor(Math.random()*d.o.length));finish();}
 function copyInvite(){ var url=location.origin+location.pathname; var text='Mình vừa thử quiz "Phong cách đi làm của bạn là gì?" xem ở công sở mình giống kiểu nào, vui phết 🐾 Bạn thử xem sao nha: '+url; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){alert('Đã copy lời rủ kèm link rồi, dán gửi bạn bè nhé 💌');},function(){window.prompt('Copy dòng này gửi bạn bè nhé:',text);}); } else { window.prompt('Copy dòng này gửi bạn bè nhé:',text); } }
 function applyRepeatGuard(){ if(DEV) return; var done=false; try{done=localStorage.getItem('fq_done')==='1';}catch(e){} if(!done) return; var hero=document.querySelector('#intro .hero'); if(!hero) return; hero.innerHTML='<div class="hero-emoji">🌿</div><h1>Bạn đã hoàn thành khảo sát rồi!</h1><p class="sub">Cảm ơn bạn thật nhiều, mỗi câu trả lời đều giúp ích cho nghiên cứu nha. 💛</p><p style="margin:14px 0 6px"><button class="btn big" onclick="letOtherDo()">Người khác muốn làm →</button></p><p class="tiny">Nếu có người khác dùng chung máy này muốn tham gia, cứ bấm nút trên nhé.</p>'; }
