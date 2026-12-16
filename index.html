@@ -4,24 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Phong cách đi làm của bạn là gì?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#f4f1ea;--card:#fff;--ink:#2f2a25;--muted:#8a8178;--brand:#3f7d6e;--brand2:#e8a13a;--line:#e5ded3;}
+  :root{--bg:#eef3f9;--card:#fff;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand2:#06b6d4;--brand-d:#1e40af;--line:#e3e9f1;--soft:#eef4ff;}
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-  .wrap{max-width:680px;margin:0 auto;padding:16px 16px 60px}
+  body{margin:0;font-family:'Be Vietnam Pro',system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:680px;margin:0 auto;padding:16px 16px 60px;position:relative;z-index:1}
+  .bgpat{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
   h1{font-size:1.55rem;margin:.2em 0}
   .sub{color:var(--muted);font-size:.95rem}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.03)}
-  .btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:1rem;cursor:pointer;font-weight:600}
+  .btn{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:1rem;cursor:pointer;font-weight:700;box-shadow:0 8px 18px rgba(37,99,235,.26)}
   .btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
   .q{margin:0 0 10px;font-weight:600}
-  .lead{background:#eef5f2;border-left:4px solid var(--brand);padding:10px 14px;border-radius:8px;margin:4px 0 12px;font-style:italic}
+  .lead{background:var(--soft);border-left:4px solid var(--brand);padding:10px 14px;border-radius:8px;margin:4px 0 12px;font-style:italic}
   .blockttl{font-size:1.15rem;font-weight:700;margin:4px 0 2px;color:var(--brand)}
   .scale{display:flex;gap:6px}
   .num{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px 0;font-size:1rem;font-weight:600;cursor:pointer;transition:.1s;color:var(--ink);background:#fff}
   .num:hover{border-color:var(--brand)}
   .num.sel{background:var(--brand);color:#fff;border-color:var(--brand);transform:translateY(-1px)}
-  .ends{display:flex;justify-content:space-between;color:#6a5f4f;font-size:.82rem;font-weight:500;margin-top:6px;gap:8px}
+  .ends{display:flex;justify-content:space-between;color:#64748b;font-size:.82rem;font-weight:500;margin-top:6px;gap:8px}
   .ends span{max-width:48%}.ends span:last-child{text-align:right}
   .top{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:9}
   .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
@@ -31,10 +33,10 @@
   .tab.cur.done{color:#fff}
   .bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
   .bar>i{display:block;height:100%;background:var(--brand2);width:0;transition:.3s}
-  .quote{background:#eef5f2;border-radius:10px;padding:10px 14px;margin:12px 0;font-style:italic;color:var(--brand);font-size:.92rem;text-align:center}
+  .quote{background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0;font-style:italic;color:var(--brand);font-size:.92rem;text-align:center}
   .quote .qpic{width:112px;height:112px;object-fit:contain;display:block;margin:2px auto 6px}
-  .legend{background:#fffaf0;border:1px solid #f0e2c4;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.82rem;display:flex;flex-wrap:wrap;gap:6px 7px;align-items:center;justify-content:center}
-  .legend b{color:var(--brand)}.legend .lv{display:inline-block;background:#fff;border:1px solid #f0e2c4;border-radius:12px;padding:3px 10px;margin:0;white-space:nowrap}
+  .legend{background:var(--soft);border:1px solid #dbe6ff;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.82rem;display:flex;flex-wrap:wrap;gap:6px 7px;align-items:center;justify-content:center}
+  .legend b{color:var(--brand)}.legend .lv{display:inline-block;background:#fff;border:1px solid #dbe6ff;border-radius:12px;padding:3px 10px;margin:0;white-space:nowrap}
   .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
   .hidden{display:none}
   .err{color:#c0392b;font-size:.85rem;margin:6px 0}
@@ -49,7 +51,7 @@
   .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:6px 0 14px}
   @media(max-width:480px){.rgrid{grid-template-columns:repeat(3,1fr);gap:10px}}
   .rcard{text-align:center;cursor:pointer;border-radius:14px;padding:12px 6px;transition:.12s;border:1px solid var(--line);background:#fff}
-  .rcard:hover{background:#eef5f2;border-color:var(--brand);transform:translateY(-2px)}
+  .rcard:hover{background:var(--soft);border-color:var(--brand);transform:translateY(-2px)}
   .rpic{width:100%;max-width:112px;height:auto;aspect-ratio:1/1;object-fit:contain}
   .rname{font-size:.82rem;font-weight:600;margin-top:6px}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -62,14 +64,14 @@
   .lvl{color:var(--muted);font-size:.8rem;width:46px;text-align:right}
   #result .sec p::first-letter{text-transform:uppercase}
   .sec{margin:14px 0}.sec h4{margin:0 0 4px;font-size:.98rem}
-  .pill{display:inline-block;background:#eef5f2;border-radius:20px;padding:3px 11px;font-size:.82rem;margin:2px 4px 2px 0}
+  .pill{display:inline-block;background:var(--soft);border-radius:20px;padding:3px 11px;font-size:.82rem;margin:2px 4px 2px 0}
   .safe{background:#fff6e8;border:1px solid #f0d9a8;border-radius:10px;padding:12px;margin-top:12px;font-size:.9rem}
   .share{border:2px dashed var(--brand2);border-radius:14px;padding:16px;margin-top:16px;text-align:center}
   .foot{color:var(--muted);font-size:.82rem;margin-top:10px}
   .dev{position:fixed;bottom:12px;right:12px;text-align:right;z-index:40}
   #devnav{margin-top:6px;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:10px;padding:8px;max-height:62vh;overflow:auto}
   #devnav button{font-size:.76rem;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left}
-  #devnav button:hover{background:#eef5f2}
+  #devnav button:hover{background:var(--soft)}
   canvas{display:block;margin:6px auto}
   input[type=number]{padding:10px;border-radius:8px;border:1px solid var(--line);width:140px;font-size:1rem}
   .agesel{padding:11px 12px;border-radius:8px;border:1px solid var(--line);font-size:1rem;background:#fff;min-width:170px;cursor:pointer}
@@ -83,7 +85,7 @@
   .teaser img:nth-child(4){animation-delay:.75s}.teaser img:nth-child(5){animation-delay:1s}.teaser img:nth-child(6){animation-delay:1.25s}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
   .facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
-  .facts span{background:#eef5f2;border-radius:20px;padding:6px 13px;font-size:.85rem;color:var(--brand);font-weight:600}
+  .facts span{background:var(--soft);border-radius:20px;padding:6px 13px;font-size:.85rem;color:var(--brand);font-weight:600}
   .consent{display:block;margin:7px 0}
   .tiny{font-size:.8rem;color:var(--muted);margin:2px auto 0;max-width:460px}
   .btn.big{font-size:1.05rem;padding:14px 34px}
@@ -101,6 +103,7 @@
 </style>
 </head>
 <body>
+<svg class="bgpat" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="office" width="130" height="130" patternUnits="userSpaceOnUse"><g fill="none" stroke="#2563eb" stroke-opacity="0.06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="28" width="34" height="24" rx="3"/><path d="M27 28v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4"/><line x1="16" y1="39" x2="50" y2="39"/><path d="M80 104V84M92 104V72M104 104V90"/><line x1="75" y1="104" x2="109" y2="104"/><rect x="72" y="18" width="30" height="20" rx="2"/><path d="M68 44h38l-4-6H72z"/><circle cx="30" cy="92" r="13"/><path d="M30 84v8l5 3"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#office)"/></svg>
 <div class="wrap">
 
 <section id="intro">
@@ -313,7 +316,7 @@ function renderResult(S){
   h+='</div>';
   if(p.safe)h+='<div class="safe">💛 '+(p.safe===2?'Nếu dạo này bạn thấy cạn kiệt kéo dài, hãy nhẹ nhàng hơn với bản thân và cho mình quyền được nghỉ ngơi, được quan tâm đúng mức nhé.':'Nếu cảm giác cạn sức kéo dài, hãy nhớ dành cho mình sự nghỉ ngơi và quan tâm mà bạn xứng đáng nhé.')+'</div>';
   h+='<div class="card sharebox"><h4 style="text-align:center;margin:0 0 4px">Lưu ảnh khoe kết quả 🎉</h4><p class="sub" style="text-align:center;margin:0 0 6px">Chọn màu rồi tải ảnh về nhé</p><canvas id="sharecard" width="600" height="720"></canvas><div class="swatches" id="swatches"></div><div style="text-align:center;margin-top:12px"><button class="btn" onclick="downloadCard()">Tải ảnh về</button></div></div><p class="foot" style="text-align:center;margin-top:16px">Cảm ơn bạn đã dành vài phút, câu trả lời giúp ích rất nhiều cho nghiên cứu. 🌿</p>';
-  h+='<div class="roster"><div style="font-weight:700;color:#3f7d6e;padding:14px 2px 8px">Khám phá cả 12 phong cách đi làm, bấm vào từng nhân vật để xem chi tiết nhé 🐾</div><div class="rgrid">'+ROSTER.map(k=>'<div class="rcard" onclick="openPersona(\''+k+'\')">'+thumb(k)+'<div class="rname">'+P[k].n+'</div></div>').join('')+'</div></div>';
+  h+='<div class="roster"><div style="font-weight:700;color:#2563eb;padding:14px 2px 8px">Khám phá cả 12 phong cách đi làm, bấm vào từng nhân vật để xem chi tiết nhé 🐾</div><div class="rgrid">'+ROSTER.map(k=>'<div class="rcard" onclick="openPersona(\''+k+'\')">'+thumb(k)+'<div class="rname">'+P[k].n+'</div></div>').join('')+'</div></div>';
   h+='<div class="modal" id="modal" onclick="if(event.target===this)closePersona()"><div class="modalbox"><button class="mclose" onclick="closePersona()">✕</button><div id="modalContent"></div></div></div>';
   document.getElementById('survey').classList.add('hidden');
   const r=document.getElementById('result');r.innerHTML=h;r.classList.remove('hidden');window.scrollTo(0,0);
@@ -323,10 +326,10 @@ function renderResult(S){
 function drawRadar(vals,labels){
   const c=document.getElementById('radar'),x=c.getContext('2d'),cx=140,cy=130,R=86,n=vals.length;
   x.clearRect(0,0,280,260);x.font='14px sans-serif';x.textAlign='center';
-  for(let ring=1;ring<=4;ring++){x.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,r=R*ring/4,px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.strokeStyle='#e5ded3';x.stroke();}
-  x.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;x.moveTo(cx,cy);x.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));}x.strokeStyle='#e5ded3';x.stroke();
-  x.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,r=R*Math.max(.04,vals[i]),px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fillStyle='rgba(63,125,110,.28)';x.strokeStyle='#3f7d6e';x.lineWidth=2;x.fill();x.stroke();
-  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;x.fillStyle='#2f2a25';x.fillText(labels[i],cx+(R+16)*Math.cos(a),cy+(R+16)*Math.sin(a)+5);}
+  for(let ring=1;ring<=4;ring++){x.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,r=R*ring/4,px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.strokeStyle='#dbe4ef';x.stroke();}
+  x.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;x.moveTo(cx,cy);x.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));}x.strokeStyle='#dbe4ef';x.stroke();
+  x.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,r=R*Math.max(.04,vals[i]),px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fillStyle='rgba(37,99,235,.2)';x.strokeStyle='#2563eb';x.lineWidth=2;x.fill();x.stroke();
+  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;x.fillStyle='#0f172a';x.fillText(labels[i],cx+(R+16)*Math.cos(a),cy+(R+16)*Math.sin(a)+5);}
 }
 var SHARE_THEMES=[
  {a:'#eaf6f0',b:'#cfe9df',t:'#2f5d4f'},
