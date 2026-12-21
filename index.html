@@ -183,6 +183,7 @@
 const CONFIG={endpoint:'https://script.google.com/macros/s/AKfycbwOU2gFiJElXZDKeJ5HKesmzUNSojnNRMuB4FtnaWrCqL4IlFHzpAWQyz5pWbc2WaWe/exec', sitekey:'0x4AAAAAAGouHRWVlFudHZEb'};
 var tsWidgetId=null, tsToken='', submitting=false;
 var DEV=/[?&]k=q8Zk3Mx7Pw2rV5n/.test(location.search);
+var SRC=(new URLSearchParams(location.search).get('src')||'').slice(0,40);
 function tsOnload(){ if(CONFIG.sitekey){ try{ tsWidgetId=turnstile.render('#ts-widget',{sitekey:CONFIG.sitekey,size:'invisible',execution:'execute',callback:function(t){if(!submitting)return;submitting=false;tsToken=t;doFinish();},'error-callback':function(){if(!submitting)return;submitting=false;doFinish();},'timeout-callback':function(){if(!submitting)return;submitting=false;doFinish();}}); }catch(_e){} } }
 const A={
  AGREE5:["Hoàn toàn không đồng ý","Không đồng ý","Trung lập","Đồng ý","Hoàn toàn đồng ý"],
@@ -331,7 +332,7 @@ function saveData(S){
   DEMO.forEach(function(d,di){var v='';if(d.num||d.drop){v=(demo[di]!==undefined?demo[di]:'');}else if(demo[di]!==undefined){v=(d.other&&demo[di]===d.o.length-1&&demoOther[di])?demoOther[di]:d.o[demo[di]];}payload[dk[di]]=v;});
   payload.persona=pk.main;payload.persona_sec=pk.sec||'';
   payload.s_energy=S.energy.toFixed(3);payload.s_eng=S.eng.toFixed(3);payload.s_self=S.self.toFixed(3);payload.s_res=S.res.toFixed(3);payload.s_trust=S.trust.toFixed(3);
-  payload.ts=tsToken; payload.hp=(document.getElementById('hp')?document.getElementById('hp').value:''); payload.is_test=DEV?1:0;
+  payload.ts=tsToken; payload.hp=(document.getElementById('hp')?document.getElementById('hp').value:''); payload.is_test=DEV?1:0; payload.source=SRC;
   if(CONFIG.endpoint){try{fetch(CONFIG.endpoint,{method:'POST',mode:'no-cors',body:JSON.stringify(payload)});}catch(e){}}
   if(!DEV){try{localStorage.setItem('fq_done','1');}catch(e){}}
 }
