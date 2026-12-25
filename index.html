@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-  :root{--bg:#eef3f9;--card:#fff;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--brand2:#06b6d4;--brand-d:#1e40af;--line:#e3e9f1;--soft:#eef4ff;}
+  :root{--bg:#0f1b2d;--card:#15233b;--ink:#e7eef7;--muted:#9fb0c3;--brand:#2f6f8f;--brand2:#4a90b8;--brand-d:#1b2a4a;--line:#2a3a52;--soft:#17283f;--accent:#67c4de;}
   *{box-sizing:border-box}
   body{margin:0;font-family:'Be Vietnam Pro',system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
   .wrap{max-width:680px;margin:0 auto;padding:16px 16px 60px;position:relative;z-index:1}
@@ -134,22 +134,35 @@
   .swatches{display:flex;gap:10px;justify-content:center;margin-top:10px}
   .swatches .sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
   .swatches .sw.on{outline:2px solid var(--brand);outline-offset:2px}
+.num,.tab,.rcard,.agesel,.otherbox,input[type=number]{background:var(--card);color:var(--ink)}
+.legend .lv{background:var(--card)}
+.legend,.legend .lv{border-color:var(--line)}
+.ends,.ends span{color:var(--muted)}
+.mclose{background:#2a3a52;color:var(--ink)}
+#devnav,#devnav button{background:var(--card);color:var(--ink)}
+.num:hover{border-color:var(--brand2)}
+.safe{color:#4a3a16}
+.dots .dot{border-color:var(--accent)}
+.dots .dot.on{background:var(--accent)}
+.blockttl{color:var(--accent)}
+.quote{color:var(--accent)}
+.pill{background:rgba(103,196,222,.14);color:var(--accent);border:1px solid rgba(103,196,222,.38)}
 </style>
 </head>
 <body>
-<svg class="bgpat" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="office" width="130" height="130" patternUnits="userSpaceOnUse"><g fill="none" stroke="#2563eb" stroke-opacity="0.06" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="28" width="34" height="24" rx="3"/><path d="M27 28v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4"/><line x1="16" y1="39" x2="50" y2="39"/><path d="M80 104V84M92 104V72M104 104V90"/><line x1="75" y1="104" x2="109" y2="104"/><rect x="72" y="18" width="30" height="20" rx="2"/><path d="M68 44h38l-4-6H72z"/><circle cx="30" cy="92" r="13"/><path d="M30 84v8l5 3"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#office)"/></svg>
+<svg class="bgpat" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="office" width="130" height="130" patternUnits="userSpaceOnUse"><g fill="none" stroke="#6f93c0" stroke-opacity="0.10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="28" width="34" height="24" rx="3"/><path d="M27 28v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4"/><line x1="16" y1="39" x2="50" y2="39"/><path d="M80 104V84M92 104V72M104 104V90"/><line x1="75" y1="104" x2="109" y2="104"/><rect x="72" y="18" width="30" height="20" rx="2"/><path d="M68 44h38l-4-6H72z"/><circle cx="30" cy="92" r="13"/><path d="M30 84v8l5 3"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#office)"/></svg>
 <div class="wrap">
 
 <section id="intro">
   <div class="hero">
     <div class="hero-emoji">🐾</div>
     <h1>Phong cách đi làm của bạn là gì?</h1>
-    <p class="sub">Trả lời vài câu thật nhẹ nhàng, khám phá xem ở công sở bạn giống "kiểu" nào trong 12 nhân vật đáng yêu này 👇</p>
+    <p class="sub">Trả lời vài câu ngắn để xem ở công sở bạn thuộc kiểu người đi làm nào trong 12 nhóm.</p>
     <div class="teaser">
       <img src="img/lion.png" alt=""><img src="img/cat.png" alt=""><img src="img/fox.png" alt=""><img src="img/dolphin.png" alt=""><img src="img/owl.png" alt=""><img src="img/bear.png" alt="">
     </div>
-    <div class="facts"><span>⏱️ 2 đến 5 phút</span><span>🔒 Ẩn danh</span><span>🎯 Chỉ để vui</span></div>
-    <p style="margin:14px 0 6px"><button class="btn big" onclick="startSurvey()">Bắt đầu nào →</button></p>
+    <div class="facts"><span>⏱️ 2 đến 5 phút</span></div>
+    <p style="margin:14px 0 6px"><button class="btn big" onclick="startSurvey()">Bắt đầu →</button></p>
     <p class="tiny">Khảo sát ẩn danh, phục vụ nghiên cứu. Bằng việc bắt đầu, bạn xác nhận mình từ 18 tuổi, đang đi làm và đồng ý tham gia.</p>
     <div class="terms">
       <div class="terms-title">Chi tiết và quyền của bạn</div>
@@ -351,7 +364,7 @@ function renderResult(S){
   h+='</div>';
   if(p.safe)h+='<div class="safe">💛 '+(p.safe===2?'Nếu dạo này bạn thấy cạn kiệt kéo dài, hãy nhẹ nhàng hơn với bản thân và cho mình quyền được nghỉ ngơi, được quan tâm đúng mức nhé.':'Nếu cảm giác cạn sức kéo dài, hãy nhớ dành cho mình sự nghỉ ngơi và quan tâm mà bạn xứng đáng nhé.')+'</div>';
   h+='<div class="card sharebox"><h4 style="text-align:center;margin:0 0 4px">Khoe kết quả của bạn 🎉</h4><p class="sub" style="text-align:center;margin:0 0 10px">Chọn màu rồi tải ảnh về (hoặc chụp màn hình) nhé</p><div id="sharecardbox"></div><div class="rc-swatches" id="rcsw"></div><div style="text-align:center;margin-top:14px"><button class="btn" onclick="downloadCard()">Tải ảnh về</button></div></div><p class="foot" style="text-align:center;margin-top:16px">Cảm ơn bạn đã dành vài phút, câu trả lời giúp ích rất nhiều cho nghiên cứu. 🌿</p>';
-  h+='<div class="roster"><div style="font-weight:700;color:#2563eb;padding:14px 2px 8px">Khám phá cả 12 phong cách đi làm, bấm vào từng nhân vật để xem chi tiết nhé 🐾</div><div class="rgrid">'+ROSTER.map(k=>'<div class="rcard" onclick="openPersona(\''+k+'\')">'+thumb(k)+'<div class="rname">'+P[k].n+'</div></div>').join('')+'</div></div>';
+  h+='<div class="roster"><div style="font-weight:700;color:#2f6f8f;padding:14px 2px 8px">Khám phá cả 12 phong cách đi làm, bấm vào từng nhân vật để xem chi tiết nhé 🐾</div><div class="rgrid">'+ROSTER.map(k=>'<div class="rcard" onclick="openPersona(\''+k+'\')">'+thumb(k)+'<div class="rname">'+P[k].n+'</div></div>').join('')+'</div></div>';
   h+='<div class="modal" id="modal" onclick="if(event.target===this)closePersona()"><div class="modalbox"><button class="mclose" onclick="closePersona()">✕</button><div id="modalContent"></div></div></div>';
   document.getElementById('survey').classList.add('hidden');
   const r=document.getElementById('result');r.innerHTML=h;r.classList.remove('hidden');window.scrollTo(0,0);
@@ -363,15 +376,15 @@ function drawRadar(vals,labels){
   x.clearRect(0,0,280,260);x.font='14px sans-serif';x.textAlign='center';
   for(let ring=1;ring<=4;ring++){x.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,r=R*ring/4,px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.strokeStyle='#dbe4ef';x.stroke();}
   x.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;x.moveTo(cx,cy);x.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));}x.strokeStyle='#dbe4ef';x.stroke();
-  x.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,r=R*Math.max(.04,vals[i]),px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fillStyle='rgba(37,99,235,.2)';x.strokeStyle='#2563eb';x.lineWidth=2;x.fill();x.stroke();
+  x.beginPath();for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,r=R*Math.max(.04,vals[i]),px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py);}x.closePath();x.fillStyle='rgba(37,99,235,.2)';x.strokeStyle='#2f6f8f';x.lineWidth=2;x.fill();x.stroke();
   for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;x.fillStyle='#0f172a';x.fillText(labels[i],cx+(R+16)*Math.cos(a),cy+(R+16)*Math.sin(a)+5);}
 }
 var SHARE_THEMES=[
- {a:'#eaf6f0',b:'#cfe9df',t:'#2f5d4f'},
- {a:'#fde7dd',b:'#f8cdb6',t:'#7a4a2e'},
- {a:'#efeafb',b:'#d9cdf2',t:'#4a3a6b'},
- {a:'#e6f2fb',b:'#cfe6f7',t:'#2f5570'},
- {a:'#fdf6e3',b:'#f6e7b8',t:'#7a6520'}
+ {a:'#e3f4f1',b:'#bfe6de',t:'#1f5d53'},
+ {a:'#e2f6f8',b:'#bfe8ee',t:'#1f5560'},
+ {a:'#ebe9fb',b:'#d2cbf1',t:'#3d3570'},
+ {a:'#e6f2fb',b:'#c7e3f6',t:'#235575'},
+ {a:'#e9eef6',b:'#cdd9ec',t:'#2d435f'}
 ];
 var RC_THEME=0, rcData=null;
 function roundRect(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath();}
@@ -414,7 +427,7 @@ function rcRender(){
 }
 function downloadCard(){ var el=document.querySelector('#sharecardbox .rc'); if(!el) return; if(typeof html2canvas==='undefined'){ alert('Bạn có thể chụp màn hình thẻ để lưu nhé 📸'); return; } html2canvas(el,{scale:2,backgroundColor:null,useCORS:true}).then(function(c){ var a=document.createElement('a'); a.download='phong-cach-di-lam.png'; a.href=c.toDataURL('image/png'); a.click(); }).catch(function(){ alert('Chụp màn hình thẻ để lưu nhé 📸'); }); }
 function demoFill(){startTime=Date.now()-Math.floor(Math.random()*240+120)*1000;FLAT.forEach((q,i)=>ans[i]=Math.floor(Math.random()*A[q.anchor].length));DEMO.forEach((d,di)=>demo[di]=d.drop?28:(d.num?3:Math.floor(Math.random()*d.o.length)));finish();}
-function copyInvite(){ var url=location.origin+location.pathname; var text='Mình vừa thử quiz "Phong cách đi làm của bạn là gì?" xem ở công sở mình giống kiểu nào, vui phết 🐾 Bạn thử xem sao nha: '+url; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){alert('Đã copy lời rủ kèm link rồi, dán gửi bạn bè nhé 💌');},function(){window.prompt('Copy dòng này gửi bạn bè nhé:',text);}); } else { window.prompt('Copy dòng này gửi bạn bè nhé:',text); } }
+function copyInvite(){ var url=location.origin+location.pathname; var text='Mình vừa thử quiz "Phong cách đi làm của bạn là gì?" xem ở công sở mình thuộc kiểu người đi làm nào, khá đúng. Bạn thử xem: '+url; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){alert('Đã copy lời rủ kèm link rồi, dán gửi bạn bè nhé 💌');},function(){window.prompt('Copy dòng này gửi bạn bè nhé:',text);}); } else { window.prompt('Copy dòng này gửi bạn bè nhé:',text); } }
 function applyRepeatGuard(){ if(DEV) return; var done=false; try{done=localStorage.getItem('fq_done')==='1';}catch(e){} if(!done) return; var hero=document.querySelector('#intro .hero'); if(!hero) return; hero.innerHTML='<div class="hero-emoji">🌿</div><h1>Bạn đã hoàn thành khảo sát rồi!</h1><p class="sub">Cảm ơn bạn thật nhiều, mỗi câu trả lời đều giúp ích cho nghiên cứu nha. 💛</p><p style="margin:14px 0 6px"><button class="btn big" onclick="letOtherDo()">Người khác muốn làm →</button></p><p class="tiny">Nếu có người khác dùng chung máy này muốn tham gia, cứ bấm nút trên nhé.</p>'; }
 function letOtherDo(){ try{localStorage.removeItem('fq_done');}catch(e){} location.reload(); }
 if(/[?&]k=q8Zk3Mx7Pw2rV5n/.test(location.search)){renderDevNav();}else{var _dv=document.querySelector('.dev');if(_dv)_dv.style.display='none';}
